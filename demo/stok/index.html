@@ -1,0 +1,59 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stok Sederhana</title><meta name="robots" content="noindex"><meta name="description" content="Demo aplikasi dengan data contoh.">
+<style>:root{--brand:#0f766e}@media (prefers-color-scheme:dark){:root{--brand:#2dd4bf}}:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#667085;--line:#e3e7ee;--bad:#c9342b;--ok:#1f8a4c;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1319;--card:#171e28;--ink:#e8edf4;--muted:#9aa7b8;--line:#273141;--bad:#ef6b62;--ok:#4cc27f;--warn:#e0a94a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:var(--brand);color:#fff;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.sm{padding:8px 12px;min-height:36px;font-size:14px}
+button:disabled{opacity:.5}.full{width:100%;margin-top:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px}
+.tabs button{flex:1;max-width:140px;background:transparent;color:var(--muted);padding:8px 4px;min-height:44px;font-size:13px}
+.tabs button.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw}
+.err{color:var(--bad)}.ban{background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0}
+
+@media (prefers-color-scheme:dark){button:not(.ghost):not(.tabs button){color:#04201d}}</style></head><body>
+<div class="app"><h1>📦 Stok Sederhana</h1><p class="sub" id="sub">Catat barang masuk dan keluar. Stok terhitung otomatis.</p><div class="ban">🧪 Ini DEMO dengan data contoh. Data hanya tersimpan di browser kamu. Coba catat barang keluar sampai di bawah minimum.</div>
+<div id="v"></div></div>
+<div class="tabs" id="tabs"></div><div class="toast" id="toast" hidden></div>
+<script>
+const K='demo-stok-v1';
+const seed=()=>({items:[{kode:'KOPI01',nama:'Kopi bubuk 250g',satuan:'bks',stok:18,min:10},{kode:'GULA01',nama:'Gula pasir 1kg',satuan:'kg',stok:4,min:8},{kode:'GELAS1',nama:'Gelas plastik 12oz',satuan:'pcs',stok:240,min:100},{kode:'SUSU01',nama:'Susu kental manis',satuan:'kaleng',stok:6,min:6}],log:[]});
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||seed()}catch(e){return seed()}};const sv=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+const api=async(fn,...a)=>{const d=ld();
+ if(fn==='getItems')return d.items;
+ if(fn==='addItem'){const it=a[0],kode=String(it.kode||'').trim().toUpperCase(),nama=String(it.nama||'').trim();if(!kode||!nama)throw new Error('Kode dan nama wajib diisi.');if(d.items.some(x=>x.kode===kode))throw new Error('Kode '+kode+' sudah ada.');d.items.push({kode,nama,satuan:it.satuan||'pcs',stok:Math.max(0,+it.stok||0),min:Math.max(0,+it.min||0)});sv(d);return d.items}
+ if(fn==='addTx'){let [kode,j,n,c]=a;n=+n;if(!(n>0))throw new Error('Jumlah harus lebih dari 0.');const x=d.items.find(i=>i.kode===kode);if(!x)throw new Error('Barang tidak ditemukan.');const b=j==='masuk'?x.stok+n:x.stok-n;if(b<0)throw new Error('Stok tidak cukup (sisa '+x.stok+').');x.stok=b;d.log.push({waktu:new Date().toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),kode,nama:x.nama,jenis:j,jumlah:n,catatan:c||''});sv(d);return d.items}
+ if(fn==='getLog')return d.log.slice(-a[0]).reverse();};
+const $=s=>document.querySelector(s);let items=[],log=[],tab='stok',q='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.hidden=false;t.className='toast'+(bad?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2800)}
+const T=[['stok','📋 Stok'],['catat','✍️ Catat'],['riwayat','🕘 Riwayat'],['baru','➕ Barang']];
+function tabs(){$('#tabs').innerHTML=T.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
+async function go(k){tab=k;tabs();if(k==='riwayat')log=await api('getLog',50);render()}
+function render(){const v=$('#v');
+ if(tab==='stok'){const low=items.filter(x=>x.min>0&&x.stok<=x.min).length;
+  const list=items.filter(x=>(x.nama+x.kode).toLowerCase().includes(q.toLowerCase()));
+  v.innerHTML=`${low?`<div class="ban">⚠️ ${low} barang hampir habis</div>`:''}<input id="q" placeholder="Cari barang…" value="${esc(q)}" oninput="q=this.value;render();$('#q').focus()">`+
+  (list.map(x=>`<div class="card row"><div><b>${esc(x.nama)}</b><div class="muted">${esc(x.kode)} · minimum ${x.min}</div></div><div style="text-align:right"><div style="font-size:22px;font-weight:800">${x.stok} <span class="muted">${esc(x.satuan)}</span></div>${x.min>0&&x.stok<=x.min?'<span class="pill bad">hampir habis</span>':'<span class="pill ok">aman</span>'}</div></div>`).join('')||'<p class="muted">Belum ada barang.</p>')}
+ if(tab==='catat'){v.innerHTML=`<div class="card"><label>Barang</label><select id="k">${items.map(x=>`<option value="${esc(x.kode)}">${esc(x.nama)} (sisa ${x.stok})</option>`).join('')}</select>
+  <label>Jenis</label><select id="j"><option value="masuk">Barang masuk (+)</option><option value="keluar">Barang keluar (−)</option></select>
+  <label>Jumlah</label><input id="n" type="number" inputmode="numeric" min="1" value="1"><label>Catatan (opsional)</label><input id="c" placeholder="mis. beli dari supplier / terjual">
+  <button class="full" id="b" onclick="catat()">Simpan</button></div>`}
+ if(tab==='riwayat'){v.innerHTML=log.map(r=>`<div class="card row"><div><b>${esc(r.nama)}</b><div class="muted">${esc(r.waktu)}${r.catatan?' · '+esc(r.catatan):''}</div></div><div style="font-weight:800;color:${r.jenis==='masuk'?'var(--ok)':'var(--bad)'}">${r.jenis==='masuk'?'+':'−'}${r.jumlah}</div></div>`).join('')||'<p class="muted">Belum ada riwayat.</p>'}
+ if(tab==='baru'){v.innerHTML=`<div class="card"><label>Kode</label><input id="bk" placeholder="mis. KOPI01"><label>Nama barang</label><input id="bn">
+  <label>Satuan</label><input id="bs" value="pcs"><label>Stok awal</label><input id="bt" type="number" inputmode="numeric" value="0"><label>Minimum (peringatan)</label><input id="bm" type="number" inputmode="numeric" value="5">
+  <button class="full" onclick="baru()">Tambah barang</button></div>`}}
+async function catat(){const b=$('#b');b.disabled=true;try{items=await api('addTx',$('#k').value,$('#j').value,$('#n').value,$('#c').value);toast('Tersimpan ✓');go('stok')}catch(e){toast(e.message,1);b.disabled=false}}
+async function baru(){try{items=await api('addItem',{kode:$('#bk').value,nama:$('#bn').value,satuan:$('#bs').value,stok:$('#bt').value,min:$('#bm').value});toast('Barang ditambahkan ✓');go('stok')}catch(e){toast(e.message,1)}}
+(async()=>{tabs();$('#v').innerHTML='<p class="muted">Memuat…</p>';try{items=await api('getItems')}catch(e){toast(e.message,1)}render()})();
+</script></body></html>

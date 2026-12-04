@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catatan Belajar · Andria Rezki</title>
+<meta name="description" content="Catatan belajar terbuka Andria Rezki: self-hosting, otomasi, monitoring, API media sosial, produk digital, DevOps, hingga football analytics.">
+<meta property="og:title" content="Catatan Belajar Andria Rezki">
+<meta property="og:description" content="Belajar di depan umum, satu sesi satu catatan.">
+<meta property="og:url" content="https://andriarezki.tech/belajar/">
+<meta name="theme-color" content="#08121f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#08121f;--panel:#0d1c2c;--line:#1d3448;--fg:#e3edf2;--muted:#8ea6b4;--accent:#48d6aa;--amber:#f2b84b;
+  --f-display:"Chakra Petch","Segoe UI",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--f-body)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font:700 17px var(--f-display);letter-spacing:.05em;color:var(--fg);text-decoration:none}
+h1,h2,h3{font-family:var(--f-display);line-height:1.25;margin:0}
+.hero{padding:56px 0 24px}
+.hero h1{font-size:clamp(28px,6vw,42px)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px}
+.track{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:3px 12px;color:var(--muted)}
+.meta{font-size:13px;color:var(--amber);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.entry h3{font-size:17px;margin:22px 0 6px;color:var(--accent)}
+.entry ul{padding-left:20px;margin:6px 0}
+.entry li{margin-bottom:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font:700 24px var(--f-display);color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+code{font:14px "JetBrains Mono",monospace;background:#0a1726;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.next{border-left:3px solid var(--amber);padding-left:14px;color:var(--muted)}
+.sec{font-size:22px;margin:36px 0 4px}
+.tl{list-style:none;padding:0;margin:12px 0 0;border-left:2px solid var(--line)}
+.tl li{padding:6px 0 6px 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl b{display:block;font-size:14px;color:var(--amber);font-weight:600}
+.tl a{text-decoration:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.bar button{font:500 14px var(--f-body);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 14px;cursor:pointer}
+.bar .f.on{background:var(--accent);border-color:var(--accent);color:#06221a}
+.bar .tg{margin-left:auto}
+.list{display:flex;flex-direction:column;gap:10px}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0;margin:0}
+.entry>summary{list-style:none;cursor:pointer;padding:16px 48px 16px 20px;position:relative}
+.entry>summary::-webkit-details-marker{display:none}
+.entry>summary::after{content:"+";position:absolute;right:18px;top:16px;font:600 24px var(--f-display);color:var(--accent)}
+.entry[open]>summary::after{content:"–"}
+.entry>summary:hover{background:#10233a;border-radius:14px}
+.entry .body{padding:0 20px 20px;border-top:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:11px;letter-spacing:.06em;border-radius:20px;padding:1px 9px;color:var(--bg)}
+.t-ai{background:#b79cff}.t-qc{background:#6fd6d0}.t-de{background:#7fb5ff}.t-fb{background:var(--accent)}.t-infra{background:var(--amber)}.t-biz{background:#e58fb8}
+.entry h2{font-size:19px;margin:6px 0 4px}
+.sum{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.entry[open] .sum{display:none}
+.fig{margin:16px 0 0}.fig img{width:100%;height:auto;border-radius:12px;background:#fff}.fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+footer{color:var(--muted);font-size:14px;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:32px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/">ANDRIA.REZKI</a><a href="/">← beranda</a></div></nav>
+<main class="wrap">
+  <header class="hero">
+    <h1>Catatan <em>belajar</em> saya</h1>
+    <p>Saya belajar di depan umum, dibantu AI sebagai mentor. Setiap topik saya catat: apa yang dikerjakan, apa yang dipahami, dan apa langkah berikutnya. Terbaru di atas. Klik judul untuk membuka catatan.</p>
+  </header>
+
+  <div class="bar" role="tablist">
+    <button class="f on" data-f="all">Semua</button><button class="f" data-f="de">Data engineering</button><button class="f" data-f="fb">Football analytics</button><button class="f" data-f="infra">Infra &amp; otomasi</button><button class="f" data-f="biz">Bisnis digital</button><button class="f" data-f="ai">AI &amp; aplikasi</button><button class="f" data-f="qc">Komputasi kuantum</button>
+    <button class="tg" id="tg">Buka semua</button>
+  </div>
+  <div class="list">
+
+  <details class="entry" id="quantum-1" data-cat="qc">
+    <summary><div class="meta"><span class="tag t-qc">Komputasi kuantum</span>2 Desember 2026</div><h2>Komputer kuantum dari nol: qubit, superposisi, entanglement</h2><p class="sum">Sesi pertama soal dasar komputer kuantum: apa bedanya dengan komputer biasa, di mana ia unggul, dan kenapa dunia keamanan sudah bersiap.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mempelajari konsep dasar: bit vs qubit, superposisi, entanglement, dan interferensi.</li>
+      <li>Memetakan kegunaannya (simulasi molekul, algoritma Shor dan Grover) serta dampaknya ke enkripsi.</li>
+      <li>Memilih langkah lanjut: praktek membuat sirkuit pertama dengan Python dan Qiskit di Google Colab.</li>
+    </ul>
+
+    <h3>Poin utama</h3>
+    <ul>
+      <li>Qubit bisa berada dalam superposisi 0 dan 1, tetapi saat diukur hasilnya tetap salah satu, dengan peluang tertentu.</li>
+      <li>Entanglement membuat hasil ukur beberapa qubit saling berhubungan, namun tidak bisa dipakai mengirim pesan instan.</li>
+      <li>Kekuatannya bukan "mencoba semua jawaban sekaligus", melainkan interferensi: peluang jawaban salah saling meniadakan, jawaban benar menguat.</li>
+      <li>Komputer kuantum yang cukup besar dan stabil akan mengancam RSA dan ECC. Saat ini belum bisa, tetapi NIST sudah merilis standar post-quantum pada 2024, misalnya ML-KEM.</li>
+      <li>Kendala utamanya: qubit mudah error.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Sesi 2: menjalankan sirkuit pertama di simulator (gerbang X, H, CNOT, Bell state) dan mengerjakan tiga latihan. Setelah itu: keamanan post-quantum untuk SSH dan TLS.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="skill-1" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>17 November 2026</div><h2>Riset: skill IT apa yang benar-benar dicari, dan roadmap 6 bulan</h2><p class="sum">Mencari tahu dari data survei dan analisis lowongan, bukan dari blog tips: skill apa yang paling dibutuhkan dunia kerja global, lalu menyusun rencana belajar 6 bulan.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Membaca ringkasan data dari CompTIA (analisis data Lightcast), WEF Future of Jobs 2025, ISC2, dan Stack Overflow Developer Survey 2026.</li>
+      <li>Membandingkan: skill mana yang muncul konsisten di semua sumber, bukan hanya di satu.</li>
+      <li>Menyusun roadmap 6 bulan (30 sampai 60 menit per hari) yang disesuaikan dengan belajar yang sedang berjalan.</li>
+    </ul>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li><b>AI</b>: lowongan yang meminta skill AI naik sekitar 282% sejak Mei 2024 (CompTIA). Lebih dari separuhnya justru di luar bidang IT. WEF juga menaruh AI dan big data sebagai skill dengan pertumbuhan tercepat sampai 2030.</li>
+      <li><b>Keamanan siber dan jaringan</b>: nomor dua di WEF. ISC2 mencatat hampir semua tim punya skill gap, dan AI serta cloud security jadi kebutuhan paling mendesak.</li>
+      <li><b>Cloud</b>: AWS, Azure, dan Google Cloud memimpin. Belajar satu secara mendalam, konsepnya bisa dipindah ke yang lain.</li>
+      <li><b>SQL dan Python</b>: SQL kini melewati HTML/CSS di survei Stack Overflow 2026.</li>
+      <li><b>Fondasi</b>: Linux, jaringan, dan otomasi (Git, Docker, CI/CD) tetap jadi dasar semuanya.</li>
+      <li>Catatan: datanya condong ke AS dan global, jadi pasar Indonesia bisa berbeda. Beberapa angka saya dapat dari kutipan media, jadi dipakai sebagai arah, bukan angka pasti.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Bulan 1: selesaikan AZ-900 dan ITIL 4. Bulan 2: SQL. Bulan 3: Python praktis. Bulan 4: Git, Docker, CI/CD. Bulan 5: Azure praktik dan dasar keamanan. Bulan 6: AI sebagai alat kerja dan merapikan portfolio. Evaluasi tiap akhir bulan.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="psms-4" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>3 November 2026</div><h2>PSMS 1-1 Persija: skor tepat, tapi arah prediksi meleset</h2><p class="sum">Skor paling mungkin menurut model memang 1-1. Tapi ada pelajaran soal peluang, Brier score, dan unsur beruntung.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mengevaluasi prediksi laga pembuka League Cup Grup A: peluang PSMS menang 32%, seri 25%, Persija menang 43%; perkiraan gol 1,3 lawan 1,5; skor paling mungkin 1-1. Hasil sebenarnya <b>PSMS 1-1 Persija</b>.</li>
+      <li>Menghitung ulang dari perkiraan gol (distribusi Poisson): peluang skor tepat 1-1 sekitar <b>12%</b>, peluang seri 25%, dan peluang kedua tim sama-sama mencetak gol sekitar 57%.</li>
+      <li>Menghitung Brier score laga ini: <b>0,85</b> (peluang 32 / 25 / 43 terhadap hasil seri). Tebakan acak 3 arah = 0,67.</li>
+      <li>Memeriksa data yang dipakai model: 144 hasil pertandingan dari dua level liga (Super League 65, Championship 79), ditambah catatan PSMS sebelum laga: 8 laga, 19 gol, 7 kebobolan, 5 menang 2 seri 1 kalah.</li>
+      <li>Mengubah hasil itu jadi carousel feed 2 slide dan satu story Instagram.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>1-1</b><span>prediksi dan hasil sama</span></div>
+      <div><b>~12%</b><span>peluang tepat skor 1-1</span></div>
+      <div><b>0,85</b><span>Brier score laga ini</span></div>
+      <div><b>2 vs 2,8</b><span>total gol nyata vs perkiraan</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Skor tepat belum tentu berarti model bagus. Skor 1-1 memang skor paling mungkin, tapi peluangnya cuma sekitar 12%, jadi ada unsur beruntung.</li>
+      <li>Brier score laga ini (0,85) justru lebih buruk daripada tebakan acak (0,67), karena model hanya memberi hasil seri 25% dan lebih condong ke Persija (43%). Skor tepat dan kualitas peluang adalah dua hal berbeda; yang dinilai dalam jangka panjang adalah peluangnya.</li>
+      <li>Satu laga tidak cukup untuk menilai model. Model yang sama benar arah dua pekan sebelumnya, dan kali ini arahnya meleset. Perlu banyak laga untuk melihat polanya.</li>
+      <li>Total gol nyata (2) lebih sedikit dari perkiraan (2,8). Itu tanda untuk memeriksa apakah model cenderung melebihkan gol di laga lintas level liga.</li>
+    </ul>
+    <figure class="fig"><img src="img/psms-persija-hasil.png" alt="Evaluasi prediksi PSMS vs Persija" loading="lazy"><figcaption>Prediksi vs hasil: skor tepat, arah meleset.</figcaption></figure>
+    <figure class="fig"><img src="img/psms-persija-detail.png" alt="Data dan alasan analisis PSMS vs Persija" loading="lazy"><figcaption>Data yang dianalisa dan alasan skornya bisa kena, termasuk catatan jujurnya.</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Memperbarui rekap PSMS dengan laga ke-9, menambahkan hasil ini ke grafik akurasi model dari pekan ke pekan, lalu memeriksa apakah perkiraan gol di laga lintas liga perlu dikoreksi.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="repo-1" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>2 November 2026</div><h2>Merapikan repo publik: audit isi file dan riwayat git</h2><p class="sum">Memeriksa semua repo GitHub: mana yang publik, mana yang privat, dan apakah ada kata atau data yang tidak seharusnya terlihat.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mendaftar semua repo lewat <code>gh repo list</code> dan memisahkan yang publik dari yang privat.</li>
+      <li>Meng-clone repo publik lalu mencari kata kunci sensitif (nama organisasi, alamat IP internal, nama server) di isi file terbaru <b>dan</b> di riwayat commit.</li>
+      <li>Mengganti kata-kata yang terlalu spesifik di dokumentasi dan data contoh dengan istilah netral, sambil menjaga fungsi dan teknologi proyek tetap jelas.</li>
+      <li>Menjalankan test (38 lulus) sebelum commit dan push.</li>
+    </ul>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Menghapus sebuah kata dari file saja tidak cukup: kata itu masih bisa ada di riwayat git. Karena itu pencarian harus mencakup riwayat commit.</li>
+      <li>Repo privat tidak terlihat orang lain, jadi kemampuan proyek bisa ditunjukkan lewat deskripsi netral atau repo showcase terpisah tanpa membuka kodenya.</li>
+      <li>Perubahan kata di data contoh bisa memengaruhi test dan evaluasi, jadi test harus dijalankan lagi sebelum push.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Membuat checklist audit repo yang bisa dijalankan sebagai skrip sebelum membuat repo baru menjadi publik.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="psms-3" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>31 Oktober &ndash; 1 November 2026</div><h2>PSMS: evaluasi pekan 8, prediksi laga pembuka League Cup</h2><p class="sum">PSGC 1-2 PSMS: pemenang benar, skor meleset 1 gol. Lalu peluang PSMS vs Persija dengan model yang sama.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mengevaluasi prediksi pekan 8: model memberi PSMS peluang menang 67% dan skor paling mungkin 0-2. Hasil sebenarnya <b>PSGC 1-2 PSMS</b> di Ciamis.</li>
+      <li>Menghitung Brier score laga itu: <b>0,16</b> (peluang 67 / 19 / 14 terhadap hasil PSMS menang). Tebakan acak 3 arah = 0,67.</li>
+      <li>Memperbarui rekap PSMS setelah 8 laga: 5 menang, 2 seri, 1 kalah, 19 gol, 7 kebobolan.</li>
+      <li>Menghitung peluang <b>PSMS vs Persija</b> (League Cup Grup A, Selasa 3 November, 19:00 WIB di Medan): PSMS menang <b>32%</b>, seri 25%, Persija menang 43%. Perkiraan gol 1,3 lawan 1,5; skor paling mungkin 1-1.</li>
+      <li>Mengubah dua hasil itu jadi dua feed Instagram bergaya judul + kartu statistik.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>1-2</b><span>hasil di Ciamis (prediksi 0-2)</span></div>
+      <div><b>0,16</b><span>Brier score laga itu</span></div>
+      <div><b>19&ndash;7</b><span>gol PSMS dalam 8 laga</span></div>
+      <div><b>32%</b><span>peluang menang vs Persija</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Arah prediksi benar dua pekan berturut-turut, tapi skor persis meleset. Dua laga masih terlalu sedikit untuk menyimpulkan model bagus; yang dinilai adalah kualitas peluang dalam jangka panjang.</li>
+      <li>League Cup adalah kompetisi lain dengan lawan dari luar grup liga, jadi peluang laga ini lebih tidak pasti daripada prediksi liga. Angkanya perlu dibaca sebagai perkiraan kasar.</li>
+      <li>Peluang menang 32% tidak berarti PSMS &ldquo;kalah&rdquo;: dari 100 laga serupa, kira-kira 32 dimenangkan PSMS.</li>
+    </ul>
+    <figure class="fig"><img src="img/psms-psgc-hasil.png" alt="Evaluasi prediksi PSGC vs PSMS" loading="lazy"><figcaption>Evaluasi prediksi pekan 8: pemenang benar, skor meleset.</figcaption></figure>
+    <figure class="fig"><img src="img/psms-persija.png" alt="Prediksi PSMS vs Persija" loading="lazy"><figcaption>Prediksi laga pembuka League Cup, dicatat sebelum kick-off.</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Setelah laga Selasa: isi skor asli, hitung Brier score lagi, lalu buat grafik akurasi model dari pekan ke pekan.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="psms-2" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>27 Oktober 2026 · pagi</div><h2>PSMS: evaluasi prediksi pekan 7, prediksi pekan 8</h2><p class="sum">Arah prediksi vs PSIS benar (skor meleset 1 gol). Model dilatih ulang dengan 7 laga, lalu menghitung peluang laga tandang ke PSGC Ciamis.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mengevaluasi prediksi pekan 7 dengan jujur: model memberi PSMS peluang menang 68% dan skor paling mungkin 2-0. Hasil sebenarnya <b>PSMS 2-1 PSIS</b>.</li>
+      <li>Menghitung Brier score satu laga itu: <b>0,16</b> (semakin kecil semakin baik; tebakan acak 3 arah = 0,67). Satu laga belum cukup untuk menilai model, jadi angka ini dicatat dan dikumpulkan tiap pekan.</li>
+      <li>Melatih ulang model Poisson dengan 69 laga Grup Barat dan Timur (pekan 1&ndash;7, laga walkover dikeluarkan).</li>
+      <li>Menghitung peluang PSGC Ciamis vs PSMS (Sabtu 31 Oktober, 15:30 WIB di Ciamis): PSMS menang <b>67%</b>, seri 19%, PSGC menang 14%. Perkiraan gol PSMS 2,1 dan lawan 0,8; skor paling mungkin 0-2.</li>
+      <li>Mengubah hasilnya jadi satu feed Instagram bergaya Verdonk: judul jelas + 1 kartu statistik.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>2-1</b><span>hasil vs PSIS (prediksi 2-0)</span></div>
+      <div><b>0,16</b><span>Brier score laga itu</span></div>
+      <div><b>17</b><span>gol PSMS dalam 7 laga</span></div>
+      <div><b>67%</b><span>peluang menang di Ciamis</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Arah benar tapi skor meleset adalah hal biasa. Probabilitas yang baik tidak harus menebak skor persis, tapi seberapa tepat peluangnya dalam jangka panjang.</li>
+      <li>Setelah 7 laga, serang PSMS +0,40 (sekitar 1,5&times; rata-rata grup) dan bertahan +0,31 (kebobolan sekitar 27% lebih sedikit). Data baru 7 laga, jadi angka ini masih bisa bergeser.</li>
+      <li>Keuntungan kandang di model kini sekitar &times;1,26 gol. Itu sudah dihitung: PSMS main tandang, jadi peluangnya lebih rendah dibanding kalau main di kandang sendiri.</li>
+      <li>Jadwal dan lokasi laga diambil dari pemberitaan media. Sebelum kick-off tetap perlu dicek ke sumber resmi.</li>
+    </ul>
+    <figure class="fig"><img src="img/psms-psis-hasil.png" alt="Evaluasi prediksi PSMS vs PSIS" loading="lazy"><figcaption>Evaluasi prediksi pekan 7: prediksi 2-0, hasil 2-1.</figcaption></figure>
+    <figure class="fig"><img src="img/psms-psgc.png" alt="Prediksi peluang PSGC vs PSMS" loading="lazy"><figcaption>Prediksi pekan 8, dicatat sebelum kick-off.</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Setelah laga Sabtu: isi skor asli, hitung Brier score lagi, lalu buat grafik akurasi model dari pekan ke pekan.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="rag-1" data-cat="ai">
+    <summary><div class="meta"><span class="tag t-ai">AI &amp; aplikasi</span>23 Oktober 2026</div><h2>RAG: AI yang menjawab dari dokumen, lengkap dengan sumbernya</h2><p class="sum">Membuat demo tanya-jawab dokumen dari nol: potong teks, embedding, pencarian makna + kata kunci (BM25), dan penjaga supaya AI tidak mengarang.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Membuat demo <b>RAG</b> (retrieval-augmented generation) dengan TypeScript dan menaruhnya terbuka di GitHub: <a href="https://github.com/andriarezki/rag-demo" target="_blank" rel="noopener">github.com/andriarezki/rag-demo</a>.</li>
+      <li>Menulis 7 dokumen contoh (handbook perusahaan fiktif) sebagai bahan tanya-jawab. Tidak ada data nyata.</li>
+      <li>Membuat pipanya satu per satu: pemotong teks (<i>chunking</i>), pengubah teks jadi angka (<i>embedding</i>), penyimpanan di SQLite, pencarian, lalu lapisan jawaban lewat Gemini atau model AI lain.</li>
+      <li>Menambah pencarian kata kunci <b>BM25</b> di samping pencarian makna, lalu menggabungkan keduanya (<i>hybrid</i>).</li>
+      <li>Membuat 20 pertanyaan uji dan skrip untuk mengukur, 30 tes otomatis, Docker, dan CI di GitHub.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>28</b><span>potongan dari 7 dokumen</span></div>
+      <div><b>16/16</b><span>dokumen benar di urutan 1 (hybrid)</span></div>
+      <div><b>3/4</b><span>pertanyaan di luar topik ditolak (hybrid)</span></div>
+      <div><b>30</b><span>tes otomatis lolos</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li><b>Kenapa RAG:</b> AI biasa bisa mengarang jawaban. RAG menyuruh AI "buka bukunya dulu": cari potongan dokumen yang relevan, kirim ke AI, dan wajibkan menjawab hanya dari situ sambil menyebut sumbernya.</li>
+      <li><b>Chunking per judul</b> menjaga konteks: potongan tidak melewati batas judul dan membawa judulnya, jadi kalimat pendek seperti "lapor dalam 2 jam" tetap tahu itu soal laptop hilang.</li>
+      <li><b>Embedding + cosine</b> mencari potongan yang <i>maknanya</i> mirip. Kelemahannya: kata persis (angka, alamat email, nama kanal) sering kabur. Di situ <b>BM25</b> membantu karena menghitung kata yang sama, dengan bobot lebih besar untuk kata yang jarang muncul.</li>
+      <li><b>Menggabungkan dua peringkat</b> dengan Reciprocal Rank Fusion: skor cosine dan BM25 skalanya beda, jadi yang digabung adalah peringkatnya, bukan skornya.</li>
+      <li><b>Dua lapis anti ngarang:</b> (1) kalau tidak ada potongan yang cukup relevan, jawab "tidak ada di dokumen" tanpa memanggil AI; (2) aturan di prompt: kalau tidak ada jawabannya, balas <code>TIDAK_ADA</code>. Isi dokumen juga diberi tahu ke AI sebagai data, bukan perintah.</li>
+      <li><b>Mengukur itu penting:</b> mode kata kunci menolak semua pertanyaan di luar topik (4/4), sedangkan mode makna versi offline meloloskan "harga saham perusahaan hari ini" karena kebetulan memakai kata yang sama. Pertanyaan ujinya sedikit dan saya tulis sendiri, jadi ini tes asap, bukan benchmark.</li>
+      <li>Embedding offline saya (hashing kata) hanya mencocokkan kata, bukan makna. Ia ada supaya semuanya bisa jalan dan dites tanpa API key.</li>
+    </ul>
+    <figure class="fig"><img src="img/rag-jawaban.png" alt="Demo RAG menjawab pertanyaan tentang laptop hilang beserta sumbernya" loading="lazy"><figcaption>Pertanyaan yang ada di dokumen: passage paling relevan dan sumbernya. Ini mode offline tanpa API key.</figcaption></figure>
+    <figure class="fig"><img src="img/rag-ditolak.png" alt="Demo RAG menolak pertanyaan di luar dokumen" loading="lazy"><figcaption>Pertanyaan di luar dokumen ditolak sebelum memanggil AI.</figcaption></figure>
+
+    <h3>Yang belum terbukti</h3>
+    <ul>
+      <li>Panggilan ke Gemini dan model AI lain baru dites dengan simulasi (<i>mock</i>), belum dengan API sungguhan. Kualitas jawaban AI-nya belum saya ukur.</li>
+      <li>"Vector store"-nya SQLite dengan pencarian biasa, bukan database vektor seperti pgvector atau Qdrant.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Menjalankan evaluasi dengan embedding Gemini sungguhan dan menyetel ambang skor, membuat set pertanyaan uji yang lebih sulit (parafrase, salah ketik, campur bahasa), lalu mencoba <i>reranker</i> untuk merapikan urutan hasil akhir.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="de-1" data-cat="de">
+    <summary><div class="meta"><span class="tag t-de">Data engineering</span>22 Oktober 2026</div><h2>Minggu 1 Sesi 1: SQL dasar dengan DuckDB</h2><p class="sum">Mulai roadmap data engineer: SQL di DuckDB langsung dari browser, JOIN & GROUP BY, dan error pertama.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mulai roadmap data engineer 12 minggu (target: SQL, data modeling, pipeline Python, BigQuery, dbt, Airflow).</li>
+      <li>Memakai DuckDB langsung di browser (shell.duckdb.org), tanpa install apa pun.</li>
+      <li>Membuat data latihan toko online kecil: tabel <code>customers</code> (6 baris) dan <code>orders</code> (12 baris), data buatan.</li>
+      <li>Query pertama: total penjualan berstatus <i>paid</i> per negara dengan <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>SUM</code>, <code>ORDER BY</code>.</li>
+    </ul>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li><code>JOIN</code> menggabungkan dua tabel lewat kolom yang sama (<code>customer_id</code>); <code>WHERE</code> menyaring baris sebelum dikelompokkan; <code>GROUP BY</code> meringkas per kelompok.</li>
+      <li>Error pertama yang muncul: <i>Table with name customers does not exist</i>. Query-nya benar, tapi tabelnya belum terbentuk karena perintah pembuatan tabel terpotong. Pelajaran: kalau tabel tidak ditemukan, cek dulu data dan urutan langkah, bukan query-nya. Di pipeline sungguhan ini masalah yang sangat sering terjadi.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Latihan 1–3: customer yang belum pernah order (<code>LEFT JOIN</code> + <code>IS NULL</code>), negara dengan revenue di atas 200 (<code>HAVING</code>), dan revenue per bulan (<code>date_trunc</code>). Setelah itu CTE dan window function.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="como-1" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>21 Oktober 2026 · malam</div><h2>Como vs MU: prediksi Liga Champions dengan data terbatas</h2><p class="sum">Model Poisson memberi Como 49%. Hasil 4-1: arah benar, skor meleset, Brier score 0,39.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Memakai ulang cara model Poisson dari studi kasus PSMS untuk laga Liga Champions, Como vs Manchester United (matchday 3).</li>
+      <li>Karena dua tim beda liga (Serie A &amp; Premier League), dipakai data paling sederhana yang adil: rata-rata gol dicetak dan kebobolan 10 laga terakhir di semua kompetisi.</li>
+      <li>Perkiraan gol tiap tim = rata-rata (gol dicetak tim itu, gol kebobolan lawan), lalu dikali sedikit faktor kandang (Como ×1,08, MU ×0,93).</li>
+      <li>Peluang menang/seri/kalah dihitung dari semua kombinasi skor 0–9 dengan distribusi Poisson, lalu dijadikan 1 kartu prediksi untuk Instagram, Facebook &amp; Threads sebelum kick-off.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>1,8 – 1,4</b><span>perkiraan gol Como – MU</span></div>
+      <div><b>49%</b><span>peluang Como menang</span></div>
+      <div><b>23%</b><span>peluang seri</span></div>
+      <div><b>1-1</b><span>skor paling mungkin (±10%)</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Tim yang "diunggulkan" belum tentu skor paling mungkinnya menang. Como 49% menang, tapi skor tunggal paling mungkin justru 1-1, karena peluang menang tersebar ke banyak skor (2-1, 1-0, 2-0, 3-1…).</li>
+      <li>Data 10 laga lintas kompetisi itu kasar: lawan tiap tim beda kualitas. Ini model "kira-kira", bukan model kekuatan tim yang sebenarnya seperti versi Liga 2.</li>
+      <li>Faktor kandang sengaja kecil dan ditulis terbuka, supaya pembaca tahu asumsinya.</li>
+      <li>Prediksi dicatat SEBELUM pertandingan supaya bisa dievaluasi jujur, menang atau salah.</li>
+    </ul>
+    <figure class="fig"><img src="img/como-mu.png" alt="Prediksi peluang Como vs Manchester United" loading="lazy"><figcaption>Prediksi Como vs MU dari model Poisson sederhana, dicatat sebelum kick-off 23.45 WIB.</figcaption></figure>
+
+    <h3>Hasil &amp; evaluasi (22 Oktober pagi)</h3>
+    <p>Hasil akhir: <b>Como 4-1 MU</b>. Como unggul lewat gol menit ke-2, lalu menambah 3 gol di babak kedua; MU membalas di menit 90+1.</p>
+    <div class="stat">
+      <div><b>✓</b><span>arah benar: Como diunggulkan (49%)</span></div>
+      <div><b>✗</b><span>skor 1-1 meleset</span></div>
+      <div><b>±2,5%</b><span>peluang skor 4-1 menurut model</span></div>
+      <div><b>0,39</b><span>Brier score (tebak acak = 0,67; makin kecil makin baik)</span></div>
+    </div>
+    <ul>
+      <li>Skor pas memang hampir mustahil ditebak: skor paling mungkin pun peluangnya cuma ±10%. Yang lebih adil dinilai adalah peluang menang/seri/kalah.</li>
+      <li>Model memberi Como mencetak 4 gol atau lebih hanya ±11%. Gol cepat menit ke-2 mengubah jalannya laga: MU harus menyerang, ruang terbuka, Como dapat peluang serangan balik. Poisson menganggap tiap gol datang lepas satu sama lain, jadi efek seperti ini tidak tertangkap.</li>
+      <li>Form terbaru tidak diberi bobot lebih. MU belum menang sejak 10 September; rata-rata 10 laga menyamakan laga lama dan baru.</li>
+      <li>Kekuatan liga tidak disesuaikan: gol di Serie A dan Premier League dihitung setara.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Tambahkan bobot form (laga terbaru dihitung lebih berat), tampilkan peluang menang/seri/kalah sebagai angka utama, dan terus kumpulkan Brier score tiap prediksi supaya akurasi model bisa dinilai setelah banyak laga, bukan dari satu hasil.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="psms-1" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>19 Oktober 2026 · malam</div><h2>PSMS Medan di mata data: dari model ke konten</h2><p class="sum">Profil serang-bertahan PSMS dibanding rata-rata grup, peluang vs PSIS, lalu jadi konten feed.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Memakai model Poisson Liga 2 untuk membaca profil PSMS Medan: kekuatan serang dan bertahan dibanding rata-rata grup.</li>
+      <li>Menghitung peluang hasil laga pekan 7, PSMS vs PSIS (Minggu 25 Oktober).</li>
+      <li>Mengubah angka model menjadi 2 desain feed Instagram yang mudah dibaca orang awam.</li>
+      <li>Menyiapkan studi kasus PSPS 2-1 PSMS: template untuk men-tag sendiri kejadian penting (tembakan, kartu, gol) dari tayangan ulang, karena data Liga 2 tidak tersedia gratis.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>15</b><span>gol dalam 6 laga</span></div>
+      <div><b>5</b><span>kebobolan</span></div>
+      <div><b>+0,43</b><span>kekuatan serang (0 = rata-rata grup)</span></div>
+      <div><b>68%</b><span>peluang menang vs PSIS</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Angka kekuatan di model Poisson ada di skala logaritma. Serang +0,43 artinya PSMS mencetak sekitar <b>1,5×</b> gol rata-rata tim di grup. Bertahan +0,30 artinya kebobolan sekitar <b>26% lebih sedikit</b> dari rata-rata.</li>
+      <li>Membandingkan dengan <b>rata-rata grup</b> lebih adil dan lebih aman untuk konten daripada membandingkan dengan klub lain satu per satu.</li>
+      <li>Peluang 68% bukan jaminan menang. Kira-kira 1 dari 3 laga seperti ini tetap berakhir seri atau kalah. Skor paling mungkin (2-0) pun peluangnya kecil, karena ada banyak kemungkinan skor.</li>
+      <li>Data mentah perlu diterjemahkan: satu judul yang jelas + 3–6 angka saja sudah cukup untuk orang awam.</li>
+    </ul>
+    <figure class="fig"><img src="img/psms-data.png" alt="Kartu statistik PSMS Medan musim 2026/27" loading="lazy"><figcaption>Profil PSMS setelah 6 laga, versi model statistik.</figcaption></figure>
+    <figure class="fig"><img src="img/psms-psis.png" alt="Prediksi peluang PSMS vs PSIS" loading="lazy"><figcaption>Peluang hasil PSMS vs PSIS dari model Poisson, dicatat sebelum kick-off.</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Selesaikan tagging laga PSPS vs PSMS (efek kartu merah menit 31), lalu evaluasi prediksi pekan 7 setelah laga Minggu.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="hari-2" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>Hari 2 · 19 Oktober 2026</div><h2>Dua kacamata: analis pertandingan &amp; sport scientist</h2><p class="sum">PPDA, data tracking 25 frame/detik, dan beban latihan dari kacamata sport scientist.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Memperbaiki bug Hari 1: menit main sekarang dihitung dari susunan pemain awal (<i>Starting XI</i>) dan event pergantian pemain, bukan dari event terakhir.</li>
+      <li>Menghitung <b>PPDA</b> (Passes Per Defensive Action) untuk kedua tim El Clásico.</li>
+      <li>Masuk ke data <b>tracking</b>: Metrica Sports sample game, posisi semua pemain 25 kali per detik di lapangan 105 × 68 m.</li>
+      <li>Mengubah posisi menjadi kecepatan, lalu menghitung jarak tempuh, lari intensitas tinggi (HSR) dan sprint tiap pemain.</li>
+      <li>Membuat grafik intensitas per 15 menit dan heatmap posisi.</li>
+      <li>Simulasi manajemen beban latihan dengan sRPE dan ACWR.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>8,5</b><span>PPDA Barcelona</span></div>
+      <div><b>10,5</b><span>PPDA Real Madrid</span></div>
+      <div><b>145.006</b><span>frame tracking (±97 menit)</span></div>
+      <div><b>11,2 km</b><span>jarak terjauh satu pemain</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Dengan menit yang benar, Lassana Diarra (main 49 menit) punya <b>56,9 pressure per 90 menit</b>, tertinggi di laga itu. Angka per 90 menit hanya bermakna kalau menit mainnya benar.</li>
+      <li><b>PPDA</b> = operan lawan ÷ aksi bertahan kita di area lawan. Makin kecil, makin agresif pressing-nya. Di Hari 1 Madrid tampak "lebih menekan" (240 vs 95 pressure), tapi PPDA menunjukkan Barcelona justru lebih cepat merebut bola (8,5 vs 10,5). Madrid banyak menekan karena terus kehilangan bola.</li>
+      <li>Data tracking itu "bergetar". Kecepatan mentah sempat menghasilkan 43 km/jam, hal yang mustahil. Setelah posisi dihaluskan (rata-rata 13 frame) dan kecepatan dibatasi 12 m/s, kecepatan maksimal yang wajar ±32,6 km/jam.</li>
+      <li>Pemain profesional umumnya berlari 9–12 km per laga (±100–130 m/menit). Pemain terjauh di data ini 11,2 km. Kiper hanya beberapa meter lari intensitas tinggi.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari2-hsr.png" alt="Grafik lari intensitas tinggi dan sprint per pemain" loading="lazy"><figcaption>HSR (5,5–7 m/s) dan sprint (&gt; 7 m/s, minimal 1 detik) per pemain.</figcaption></figure>
+    <ul>
+      <li>Grafik per 15 menit dipakai untuk melihat kelelahan. Pemain di contoh ini justru naik lagi di 15 menit terakhir, jadi tidak ada tanda kelelahan yang jelas. Penurunan tajam di akhir babak baru jadi alarm.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari2-per15.png" alt="Intensitas satu pemain per 15 menit" loading="lazy"><figcaption>Meter per menit tiap blok 15 menit untuk satu pemain.</figcaption></figure>
+    <ul>
+      <li><b>sRPE</b> = rasa capek (1–10) × durasi latihan dalam menit. Cara paling sederhana mencatat beban tanpa alat mahal.</li>
+      <li><b>ACWR</b> = beban 7 hari terakhir ÷ rata-rata beban 28 hari. Zona aman ±0,8–1,3; di atas 1,5 berarti lonjakan beban dan risiko cedera naik. Data di grafik ini simulasi, bukan data klub.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari2-acwr.png" alt="Grafik sRPE harian dan ACWR" loading="lazy"><figcaption>Beban harian (atas) dan ACWR (bawah). Garis merah = batas lonjakan 1,5. Data simulasi.</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Menerapkan cara yang sama ke pertandingan lokal: men-tag event sendiri dari tayangan ulang, karena data Liga 2 tidak tersedia gratis.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="prediksi-1" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>19 Oktober 2026</div><h2>Model prediksi skor Liga 2 dengan distribusi Poisson</h2><p class="sum">Kekuatan serang & bertahan tiap tim Liga 2 → perkiraan gol → peluang skor, diuji blind test.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Mengambil hasil pertandingan Liga 2 2026–27 dari Wikipedia (format mentah, bukan scraping halaman).</li>
+      <li>Membuat model Poisson: tiap tim punya kekuatan serang dan kekuatan bertahan, ditambah keuntungan kandang. Diberi penalti (ridge) supaya tidak berlebihan karena data baru sedikit.</li>
+      <li>Uji jujur (<i>blind test</i>): model dilatih pekan 1–5 saja, lalu menebak pekan 6 yang hasilnya sudah ada.</li>
+      <li>Membuat prediksi pekan 7 dan menyimpannya sebelum pertandingan dimulai.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>50%</b><span>tebakan menang/seri/kalah benar (pekan 6)</span></div>
+      <div><b>30%</b><span>pembanding: selalu tebak tuan rumah menang</span></div>
+      <div><b>10%</b><span>skor tepat</span></div>
+      <div><b>0,545</b><span>Brier score (pembanding 0,667)</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Gol itu jarang dan acak, jadi jumlah gol satu tim dalam satu laga cocok dimodelkan dengan distribusi Poisson. Dari dua angka harapan gol, keluar peluang setiap skor, lalu peluang menang/seri/kalah.</li>
+      <li>Model harus selalu dibandingkan dengan pembanding sederhana. 50% terdengar biasa, tapi jauh di atas 30% kalau hanya menebak tuan rumah menang.</li>
+      <li><b>Brier score</b> menilai seberapa tepat <i>peluang</i> yang diberikan, bukan cuma benar/salah. Makin kecil makin baik.</li>
+      <li>Laga walkover dikeluarkan dari data, karena skornya bukan hasil bermain.</li>
+      <li>Prediksi harus dicatat <b>sebelum</b> kick-off dan dievaluasi apa adanya setelahnya. Itu yang membuat catatan akurasinya bisa dipercaya.</li>
+    </ul>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Evaluasi prediksi pekan 7 setelah semua laga selesai (Senin 26 Oktober), lalu grafik akurasi tiap pekan.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="hari-1" data-cat="fb">
+    <summary><div class="meta"><span class="tag t-fb">Football analytics</span>Hari 1 · 15 Oktober 2026</div><h2>Membedah satu pertandingan: 3.975 kejadian dalam 90 menit</h2><p class="sum">Event data El Clásico 5-0 dari StatsBomb: xG, shot map, pass network dan pressing.</p></summary>
+    <div class="body">
+
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Menyiapkan notebook di Google Colab dan memasang <code>statsbombpy</code> serta <code>mplsoccer</code>.</li>
+      <li>Mengambil daftar kompetisi dari StatsBomb Open Data, memfilter La Liga musim 2010/11, lalu mencari El Clásico.</li>
+      <li>Memuat seluruh event data laga Barcelona 5-0 Real Madrid (29 November 2010).</li>
+      <li>Membuat tabel tembakan dengan expected goals (xG) dan shot map kedua tim.</li>
+      <li>Membuat jaringan operan (pass network) Barcelona dari 555 operan sukses sebelum pergantian pemain pertama.</li>
+      <li>Membuat heatmap pressing kedua tim dan menghitung pressure per 90 menit per pemain.</li>
+      <li>Web scraping yang beretika: cek robots.txt, ambil tabel klasemen dan infobox Wikipedia (pandas <code>read_html</code> dan BeautifulSoup), loop 4 musim dengan jeda dan cache.</li>
+      <li>Analisis selisih gol vs poin La Liga 2021–2025.</li>
+    </ul>
+
+    <div class="stat">
+      <div><b>3.975</b><span>event dalam satu laga</span></div>
+      <div><b>96</b><span>kolom detail per event</span></div>
+      <div><b>1.094</b><span>operan</span></div>
+      <div><b>335</b><span>pressure (tekanan tanpa bola)</span></div>
+    </div>
+
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Satu baris = satu kejadian: siapa, menit dan detik ke berapa, di koordinat lapangan mana, berhasil atau tidak.</li>
+      <li>Jumlah <em>Ball Receipt</em> (1.067) hampir sama dengan operan (1.094) karena receipt dicatat saat operan diterima rekan. Selisihnya kira-kira operan yang gagal atau dipotong.</li>
+      <li>Data sepak bola modern punya tiga lapis:
+        <ul>
+          <li><b>Event data</b>: dicatat operator data dari video siaran memakai software khusus, versi ringkas live lalu versi lengkap setelah laga diperiksa ulang.</li>
+          <li><b>Tracking data</b>: kamera optik di stadion dan computer vision merekam posisi semua pemain dan bola berkali-kali per detik.</li>
+          <li><b>Data fisik</b>: rompi GPS saat latihan dan laga (jarak, sprint, akselerasi, detak jantung). Ini wilayah utama sport scientist untuk mengatur beban latihan dan mencegah cedera.</li>
+        </ul>
+      </li>
+      <li>Yang terbuka untuk umum hanya event data (dan sedikit tracking). Data GPS hampir selalu rahasia klub.</li>
+      <li><b>xG (expected goals)</b> memberi tiap tembakan nilai peluang jadi gol, 0 sampai 1, berdasarkan jarak, sudut, bagian tubuh dan situasi. Tebakan saya xG Madrid sekitar 1. Ternyata hanya <b>0,13</b> dari 5 tembakan, semuanya dari jauh. Barcelona 2,77 xG dari 14 tembakan, hampir semuanya dari dalam kotak penalti.</li>
+      <li>Skor bisa dipengaruhi keberuntungan, xG tidak banyak. Selisih 2,77 vs 0,13 menunjukkan dominasi Barcelona memang nyata.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari1-shotmap.png" alt="Shot map Barcelona vs Real Madrid, ukuran titik menunjukkan xG" loading="lazy"><figcaption>Shot map: gawang di kanan, ukuran titik = xG, oranye = gol.</figcaption></figure>
+    <ul>
+      <li><b>Pass network</b>: posisi lingkaran = rata-rata lokasi pemain saat mengoper, ukuran = jumlah operan, tebal garis = seberapa sering dua pemain saling oper.</li>
+      <li>Xavi muncul di 7 dari 8 pasangan operan teratas (Busquets → Xavi 23 kali). Segitiga Busquets–Xavi–Iniesta menguasai tengah.</li>
+      <li>Posisi rata-rata Messi sejajar Xavi, bukan di depan gawang: bukti peran <i>false 9</i>. Bek tengah Barca bermain tinggi, mendekati garis tengah.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari1-passnetwork.png" alt="Pass network Barcelona melawan Real Madrid" loading="lazy"><figcaption>Pass network Barcelona sampai menit 75. Barca menyerang ke kanan.</figcaption></figure>
+    <ul>
+      <li><b>Peta pressing</b> (sisi sport science): Madrid 240 pressure, Barcelona hanya 95. Tim yang kalah 5-0 justru lebih banyak menekan, karena Barcelona terus menguasai bola. Jumlah pressure harus dibaca bersama penguasaan bola.</li>
+      <li>Madrid menekan terutama di tengah lapangan dan hanya 5% di sepertiga akhir (<i>mid-block</i>), sehingga bek Barcelona bebas membangun serangan.</li>
+      <li>240 pressure adalah beban fisik besar. Tiga gol Barcelona lahir mulai menit 55, saat lawan yang terus mengejar bola mulai lelah.</li>
+    </ul>
+    <figure class="fig"><img src="img/hari1-pressing.png" alt="Heatmap pressure Barcelona dan Real Madrid" loading="lazy"><figcaption>Heatmap pressure kedua tim, keduanya digambar menyerang ke kanan.</figcaption></figure>
+    <ul>
+      <li><b>Bug yang saya temukan</b>: kode awal menghitung menit main dari event terakhir, sehingga pemain pengganti (Lassana Diarra, masuk menit 45) tercatat main 90 menit. Dengan menit yang benar, ±31 pressure dalam ±45 menit menjadikannya pemain paling intens. Pelajaran: selalu cek apakah angka masuk akal.</li>
+      <li><b>Scraping</b>: Wikipedia mengizinkan bot yang sopan. Understat melarang semua bot di robots.txt (<code>Disallow: /</code>), FBref memblokir bot sepenuhnya. Jadi keduanya tidak saya scrape.</li>
+      <li><b>Selisih gol vs poin</b>: korelasi r ≈ 0,97. Setiap +1 selisih gol ≈ +0,7 poin; selisih gol 0 ≈ 52 poin. Titik yang jauh dari garis lebih menarik: Villarreal 2021-22 sekitar 11 poin di bawah prediksi (musim itu mereka sampai semifinal Liga Champions).</li>
+    </ul>
+    <figure class="fig"><img src="img/hari1-gd-poin.png" alt="Grafik selisih gol vs poin La Liga empat musim" loading="lazy"><figcaption>Selisih gol vs poin, 80 tim dari 4 musim La Liga (data klasemen dari Wikipedia).</figcaption></figure>
+
+    <h3>Berikutnya</h3>
+    <p class="next">Hari 1 selesai. Lanjut ke <a href="#hari-2">Hari 2</a>: memperbaiki perhitungan menit main dan menghitung PPDA.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="global" data-cat="biz">
+    <summary><div class="meta"><span class="tag t-biz">Bisnis digital</span>13–14 Oktober 2026</div><h2>Menjual produk digital ke pasar global</h2><p class="sum">Produk digital yang realistis dijual dari Indonesia ke pembeli luar negeri.</p></summary>
+    <div class="body">
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Riset apa yang realistis dijual dari Indonesia ke pembeli luar negeri: produk digital, tanpa pengiriman barang.</li>
+      <li>Membuat template spreadsheet berbahasa Inggris (Excel &amp; Google Sheets) dengan rumus otomatis, lalu mengecek nol error rumus sebelum dijual.</li>
+      <li>Menyiapkan listing: judul, deskripsi, tag, gambar produk, dan pin Pinterest untuk promosi organik.</li>
+    </ul>
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Etsy butuh kartu Visa/Mastercard untuk verifikasi; Gumroad dan PayPal bisa jadi jalur awal yang lebih cepat.</li>
+      <li>Listing yang menjual menjelaskan masalah pembeli dulu, baru fitur.</li>
+    </ul>
+  </div>
+  </details>
+
+  <details class="entry" id="devops" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>11 Oktober 2026</div><h2>Roadmap DevOps &amp; cloud: belajar sambil membangun proyek nyata</h2><p class="sum">Rencana 12 minggu: backup off-site, CI/CD, Terraform & Ansible lewat proyek nyata.</p></summary>
+    <div class="body">
+    <p>Rencana 12 minggu, setiap modul menghasilkan proyek publik yang menyelesaikan masalah umum:</p>
+    <ul>
+      <li>Backup off-site + uji restore (restic, cron, object storage)</li>
+      <li>Git + GitHub Actions CI/CD ke VPS</li>
+      <li>Terraform + Ansible</li>
+      <li>Monitoring Prometheus, Grafana, Loki</li>
+      <li>Security hardening (Lynis, Trivy, fail2ban)</li>
+      <li>Dasar AWS + sertifikasi</li>
+    </ul>
+    <p class="next">Status: rencana disusun, modul pertama belum dimulai.</p>
+  </div>
+  </details>
+
+  <details class="entry" id="api" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>11–13 Oktober 2026</div><h2>Otomasi posting media sosial lewat API resmi</h2><p class="sum">OAuth Meta & LinkedIn, posting terjadwal lewat Python, dan bug Content-Type yang bikin HTTP 400.</p></summary>
+    <div class="body">
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Membuat aplikasi developer di Meta dan LinkedIn, lalu alur login OAuth untuk mendapat access token akun sendiri.</li>
+      <li>Script Python yang memposting gambar dan carousel sesuai jadwal (cron), lalu mengirim notifikasi ke Telegram.</li>
+    </ul>
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Upload gambar ke API LinkedIn gagal (HTTP 400) karena header <code>Content-Type</code> salah. Detail kecil, dampaknya besar.</li>
+      <li>Instagram punya pembatasan anti-spam: posting terlalu sering lewat API bisa diblokir sementara. Jadwal yang konsisten lebih aman daripada banyak posting.</li>
+      <li>Token punya masa berlaku; harus ada pengingat untuk memperbaruinya.</li>
+    </ul>
+  </div>
+  </details>
+
+  <details class="entry" id="toko" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>9–10 Oktober 2026</div><h2>Membangun toko digital sendiri</h2><p class="sum">Katalog & admin di Docker, link unduhan bertanda tangan HMAC, rate limit dan anti-bot.</p></summary>
+    <div class="body">
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Katalog produk publik dan halaman admin di <a href="/toko/">/toko</a>, server Node.js tanpa dependency di dalam Docker.</li>
+      <li>Halaman admin dilindungi basic auth Nginx; file produk tidak bisa diunduh publik.</li>
+      <li>Halaman unduhan gratis dengan link bertanda tangan HMAC yang kedaluwarsa dalam 24 jam, plus rate limit dan honeypot anti-bot.</li>
+    </ul>
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Urutan <code>location</code> di Nginx menentukan aturan mana yang menang; <code>^~</code> mencegah aturan regex file statis mengambil alih.</li>
+    </ul>
+  </div>
+  </details>
+
+  <details class="entry" id="monitoring" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>8 Oktober 2026</div><h2>Monitoring uptime &amp; halaman status publik</h2><p class="sum">Uptime Kuma, peringatan Telegram, halaman status publik dan laporan insiden.</p></summary>
+    <div class="body">
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Memasang Uptime Kuma di Docker untuk memantau website, layanan, dan masa berlaku sertifikat SSL, dengan peringatan ke Telegram.</li>
+      <li>Halaman status publik di <a href="/status/">/status</a> dan laporan insiden yang bisa diunduh sebagai Excel/PDF.</li>
+    </ul>
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Beberapa server web memblokir user-agent tertentu: <code>curl</code> dapat 403, padahal browser normal. Monitoring harus dicek dengan user-agent yang tepat.</li>
+      <li>Monitoring tanpa backup belum cukup; backup juga harus diuji restore.</li>
+    </ul>
+  </div>
+  </details>
+
+  <details class="entry" id="n8n" data-cat="infra">
+    <summary><div class="meta"><span class="tag t-infra">Infra &amp; otomasi</span>6 Oktober 2026</div><h2>Self-hosting n8n untuk otomasi</h2><p class="sum">n8n di Docker di balik Nginx + SSL, workflow webhook sampai laporan Excel bulanan.</p></summary>
+    <div class="body">
+    <h3>Yang dikerjakan</h3>
+    <ul>
+      <li>Memasang n8n dengan Docker Compose di VPS, port hanya terbuka di localhost, lalu dipublikasikan lewat Nginx reverse proxy dengan SSL Let's Encrypt.</li>
+      <li>Membuat workflow berbasis webhook: data masuk, diproses di node Code (JavaScript), diklasifikasi OK/terlambat/gagal, lalu dibuat laporan Excel bulanan.</li>
+    </ul>
+    <h3>Yang saya pahami</h3>
+    <ul>
+      <li>Webhook publik harus dilindungi token di header.</li>
+      <li>Di jaringan yang ketat (proxy, PowerShell diblokir), solusi terbaik kadang yang berjalan sepenuhnya offline.</li>
+    </ul>
+  </div>
+  </details>
+
+  </div>
+
+  <footer>Data pertandingan: <a href="https://github.com/statsbomb/open-data" rel="noopener">StatsBomb Open Data</a>. Data klasemen: Wikipedia (CC BY-SA). Catatan ini diperbarui setiap selesai sesi belajar. Disusun bersama AI sebagai mentor.</footer>
+</main>
+<script>
+(()=>{const items=[...document.querySelectorAll('details.entry')],fs=[...document.querySelectorAll('.bar .f')],tg=document.getElementById('tg');
+fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.classList.toggle('on',x===b));items.forEach(d=>d.hidden=b.dataset.f!=='all'&&d.dataset.cat!==b.dataset.f)});
+tg.onclick=()=>{const open=tg.textContent==='Buka semua';items.filter(d=>!d.hidden).forEach(d=>d.open=open);tg.textContent=open?'Tutup semua':'Buka semua'};
+const go=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}};
+window.addEventListener('hashchange',go);go();
+})();
+</script>
+</body>
+</html>

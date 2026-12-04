@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etalase · Andria Rezki</title>
+<meta name="description" content="Produk digital (template Excel, aplikasi) dan jasa IT dari Andria Rezki. Klik produk untuk beli, klik jasa untuk chat WhatsApp.">
+<meta property="og:title" content="Etalase Produk & Jasa · Andria Rezki">
+<meta property="og:description" content="Template Excel, aplikasi, dan jasa IT untuk rumah tangga, UMKM, dan kantor kecil.">
+<meta property="og:url" content="https://andriarezki.tech/etalase/">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Gaya sama dengan andriarezki.github.io: kertas krem bertitik, garis tinta, kartu pastel dengan bayangan tegas. */
+:root{--paper:#FFF8EE;--ink:#2E3A59;--soft:#5B6788;--mint:#BFE9DB;--lav:#D9CCF5;--peach:#FFD6C2;--butter:#FFF1B8;--sky:#CDE7F7;
+  --mint-d:#4FA88C;--peach-d:#E0805C;--hand:"Caveat",cursive;--body:"Nunito",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden;
+  background-image:radial-gradient(#2E3A5914 1.4px,transparent 1.4px);background-size:26px 26px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:#FFF8EEE6;backdrop-filter:blur(8px);border-bottom:2px dashed #2E3A5922}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font:700 26px var(--hand)}.brand span{background:var(--butter);padding:0 6px;border-radius:6px}
+.hdr-a{font-weight:700;font-size:15px;color:var(--soft)}
+.hero{padding:36px 0 6px}
+.hi{font:700 26px var(--hand);color:var(--peach-d);transform:rotate(-2deg);display:inline-block}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:4px 0 10px;font-weight:900}
+.mark{position:relative;white-space:nowrap}
+.mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:4px;height:.36em;background:var(--mint);z-index:-1;border-radius:6px;transform:rotate(-1deg)}
+.hero p{margin:0;color:var(--soft);max-width:58ch;font-size:17px}
+.tabs{display:flex;gap:10px;margin:22px 0 6px;overflow-x:auto;padding:4px 6px 10px 2px}
+.tab{border:2.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:7px 16px;font:800 14px var(--body);cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.tab[aria-pressed="true"]{background:var(--butter)}
+.h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:26px 0 4px}
+.h2 h2{font-size:28px;font-weight:900;margin:0}
+.h2 small{font:700 22px var(--hand);color:var(--peach-d)}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.thumb{aspect-ratio:1/1;position:relative;overflow:hidden;border-bottom:2.5px solid var(--ink);background:var(--mint)}
+.card:nth-child(4n+2) .thumb{background:var(--lav)}.card:nth-child(4n+3) .thumb{background:var(--peach)}.card:nth-child(4n+4) .thumb{background:var(--sky)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:8px;right:8px;background:var(--butter);border:2px solid var(--ink);font-size:11px;font-weight:900;padding:1px 8px;border-radius:8px;letter-spacing:.04em;transform:rotate(-3deg)}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cat{font:700 18px var(--hand);color:var(--peach-d);line-height:1}
+.title{font-size:14.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.price{font-size:18px;font-weight:900;margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+@media (max-width:480px){.price{font-size:16px}}
+.strike{font-size:12px;color:var(--soft);text-decoration:line-through;font-weight:700}
+.off{font-size:11px;font-weight:900;color:#fff;background:var(--peach-d);border-radius:6px;padding:0 5px}
+.cta{margin-top:8px;text-align:center;font-size:13.5px;font-weight:900;padding:7px;border-radius:12px;border:2px solid var(--ink);background:var(--butter)}
+.svc .thumb{display:grid;place-items:center;font-size:60px;aspect-ratio:16/11}
+.svc .cta{background:var(--mint)}
+.svc .price{font-size:16px}.svc .price small{font-size:12px;font-weight:700;color:var(--soft)}
+.note{color:var(--soft);font-size:14px;margin:22px 0 0}
+footer{color:var(--soft);font-size:14px;text-align:center;padding:40px 16px 56px}
+footer a{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--mint-d);text-decoration-thickness:2px}
+.skel{height:300px;border-radius:18px;border:2.5px dashed #2E3A5933;background:#fff8}
+[hidden]{display:none!important}
+.grp{grid-column:1/-1;margin:18px 0 -4px;font-size:22px;font-weight:900}.grp span{font:700 24px Caveat,cursive;color:#E0784B;margin-left:6px}.grp:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><span>andria</span>rezki.tech</a><a class="hdr-a" href="/">← beranda</a></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="hi">halo, mampir dulu~</span>
+    <h1>Etalase <span class="mark">produk &amp; jasa</span></h1>
+    <p>Template dan aplikasi siap pakai, plus jasa IT yang bisa dikerjakan langsung oleh saya. Klik produk untuk beli, klik jasa untuk chat WhatsApp.</p>
+  </section>
+
+  <div class="tabs" role="toolbar" aria-label="Filter">
+    <button class="tab" data-f="all" aria-pressed="true">Semua</button>
+    <button class="tab" data-f="produk" aria-pressed="false">Produk digital</button>
+    <button class="tab" data-f="jasa" aria-pressed="false">Jasa</button>
+  </div>
+
+  <section id="produk">
+    <div class="h2"><h2>Produk digital</h2><small>langsung unduh ✌️</small></div>
+    <p class="sub">Unduh langsung setelah bayar. Bisa dipakai di Excel dan Google Sheets.</p>
+    <div class="grid" id="pgrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <section id="jasa">
+    <div class="h2"><h2>Jasa</h2><small>dikerjakan langsung sama saya</small></div>
+    <p class="sub">Dikerjakan langsung oleh saya. Konsultasi awal gratis lewat WhatsApp.</p>
+    <div class="grid" id="sgrid"></div>
+    <p class="note">Harga final menyesuaikan kebutuhan. Ceritakan dulu masalahnya, nanti saya kasih saran dan estimasi yang jelas sebelum mulai.</p>
+  </section>
+</main>
+<footer>Pembayaran produk lewat <a href="https://lynk.id/rezkidevops" rel="noopener">Lynk.id</a> dan <a href="https://rezkidevops.gumroad.com" rel="noopener">Gumroad</a>. Ada pertanyaan? <a id="wa-foot" href="#">Chat WhatsApp</a>.</footer>
+
+<script>
+const WA = '628117695613';
+const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.getElementById('wa-foot').href = wa('Halo Andria, saya mau tanya soal produk/jasa di etalase.');
+
+// Produk yang dijual di luar toko (pembeli internasional)
+const EXTRA = []; // produk Gumroad sekarang otomatis lewat toko (gumroad-sync.py)
+
+// Jasa: harga hanya yang sudah pasti; lainnya "Tanya harga"
+const JASA = [
+  { icon: '🌐', title: 'Website UMKM / Toko Online Sederhana', cat: 'Website', price: 'Mulai Rp750rb', msg: 'Halo Andria, saya mau tanya jasa pembuatan website untuk usaha saya.' },
+  { icon: '🛠️', title: 'Hosting & Perawatan Website Bulanan', cat: 'Website', price: 'Rp100rb', unit: '/ bulan', msg: 'Halo Andria, saya mau tanya jasa hosting & perawatan website bulanan.' },
+  { icon: '📊', title: 'Rapikan / Bikin Template Excel & Google Sheets', cat: 'Excel', price: 'Mulai Rp250rb', msg: 'Halo Andria, saya mau minta dibuatkan/rapikan template Excel/Google Sheets.' },
+  { icon: '📅', title: 'Sistem Booking, Pembayaran & Dashboard Admin', cat: 'Aplikasi Web', price: 'Tanya harga', msg: 'Halo Andria, saya butuh sistem booking/pembayaran/dashboard untuk bisnis saya.' },
+  { icon: '🤖', title: 'Bot Telegram / WhatsApp & Otomasi Pekerjaan', cat: 'Otomasi', price: 'Tanya harga', msg: 'Halo Andria, saya mau tanya jasa bot & otomasi pekerjaan.' },
+  { icon: '📡', title: 'Monitoring Website & Server + Notifikasi', cat: 'IT Infra', price: 'Tanya harga', msg: 'Halo Andria, saya mau pasang monitoring website/server dengan notifikasi.' },
+  { icon: '🧾', title: 'Aplikasi Kasir & Stok Sederhana untuk UMKM', cat: 'Aplikasi', price: 'Tanya harga', msg: 'Halo Andria, saya mau tanya aplikasi kasir & stok sederhana untuk usaha saya.' },
+  { icon: '📈', title: 'Olah Data & Grafik Laporan dengan Python', cat: 'Data', price: 'Tanya harga', msg: 'Halo Andria, saya mau tanya jasa olah data & bikin grafik/laporan dengan Python.' },
+  { icon: '🧠', title: 'Asisten Dokumen: Tanya Jawab dari PDF & SOP (RAG)', cat: 'AI & Dokumen', price: 'Mulai Rp1,5jt', msg: 'Halo Andria, saya mau tanya jasa asisten dokumen (tanya jawab dari PDF/SOP/panduan) untuk usaha saya.' },
+  { icon: '📸', title: 'Bot Foto Nota → Excel Otomatis', cat: 'Otomasi', price: 'Mulai Rp750rb', msg: 'Halo Andria, saya mau tanya bot foto nota jadi Excel otomatis.' },
+  { icon: '💬', title: 'Bot Catat Keuangan Lewat Chat (ke Excel)', cat: 'Otomasi', price: 'Mulai Rp750rb', msg: 'Halo Andria, saya mau tanya bot pencatat keuangan lewat chat yang hasilnya masuk Excel.' },
+  { icon: '⚙️', title: 'Otomasi Alur Kerja (n8n): Notifikasi, Rekap & Sinkron Data', cat: 'Otomasi', price: 'Tanya harga', msg: 'Halo Andria, saya mau tanya jasa otomasi alur kerja (notifikasi, rekap, sinkron data).' },
+  { icon: '🔐', title: 'Backup Data, Google Drive & Keamanan Akun Usaha', cat: 'IT & Keamanan', price: 'Tanya harga', msg: 'Halo Andria, saya mau konsultasi backup data & keamanan akun untuk usaha saya.' },
+];
+
+// Thumbnail seragam (thumbs.js); produk baru tanpa thumbnail memakai gambar pertama dari toko
+const TV = '20261016b'; // naikkan kalau thumbnail digambar ulang (PNG di-cache 30 hari)
+const THUMBS = ['checklist-it-kantor-gratis', 'template-keuangan-keluarga', 'template-it-ga-kantor', 'sidesk-helpdesk-aset', 'planner-target-smart', 'catat-order-jualan-wa', 'gr-family-budget-planner', 'gr-batik-patterns', 'gr-batik-starter', 'todo-list-gratis', 'pengeluaran-harian-gratis', 'template-cv-ats'];
+const rp = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
+const money = (n, c) => c === 'USD' ? '$' + n : rp(n);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function card({ href, img, badge, cat, title, priceHtml, cta, ext }) {
+  return `<a class="card" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
+    <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}${badge ? `<span class="badge">${esc(badge)}</span>` : ''}</div>
+    <div class="body"><div class="cat">${esc(cat)}</div><div class="title">${esc(title)}</div><div class="price">${priceHtml}</div><div class="cta">${esc(cta)}</div></div></a>`;
+}
+
+function produkCards(store) {
+  const s = store.settings || {};
+  const one = (p) => {
+    const free = !p.price;
+    // gratis: file di toko sendiri → form /toko/gratis; gratis dari Gumroad → langsung ke Gumroad
+    const href = free ? (p.gumroadUrl && !p.lynkUrl ? p.gumroadUrl : `/toko/gratis/?p=${encodeURIComponent(p.slug)}`) : (p.lynkUrl || p.gumroadUrl || s.lynkProfile || 'https://lynk.id/rezkidevops');
+    const off = p.strikePrice > p.price ? Math.round((1 - p.price / p.strikePrice) * 100) : 0;
+    const priceHtml = free ? 'Gratis' : `${money(p.price, p.currency)}${off ? `<span class="strike">${money(p.strikePrice, p.currency)}</span><span class="off">-${off}%</span>` : ''}`;
+    return card({ href, ext: !free || href.startsWith('http'), img: THUMBS.includes(p.slug) ? `thumbs/${p.slug}.png?v=${TV}` : (p.images && p.images[0] ? `/toko/img/${p.images[0]}` : ''), badge: p.badge, cat: p.category,
+      title: p.title, priceHtml, cta: free ? 'Ambil gratis' : (p.lynkUrl ? 'Beli di Lynk' : 'Beli sekarang') });
+  };
+  const ps = store.products || [];
+  const groups = [
+    ['🎁 Gratis', 'langsung unduh', ps.filter((p) => !p.price)],
+    ['🛒 Produk digital', 'bayar sekali, pakai selamanya', ps.filter((p) => p.price && p.currency !== 'USD')],
+    ['🌏 For international buyers', 'English · via Gumroad', ps.filter((p) => p.price && p.currency === 'USD')],
+  ].filter((g) => g[2].length);
+  return groups.map(([h, sub, list]) => `<div class="grp"><b>${h}</b> <span>${sub}</span></div>` + list.map(one).join('')).join('')
+    + EXTRA.map((e) => card({ href: e.url, ext: true, img: e.img, badge: e.badge, cat: e.category, title: e.title, priceHtml: money(e.price, e.currency), cta: e.cta })).join('');
+}
+
+fetch('/toko/api/store').then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((store) => {
+  document.getElementById('pgrid').innerHTML = produkCards(store);
+}).catch(() => {
+  document.getElementById('pgrid').innerHTML = produkCards({ products: [] });
+});
+
+document.getElementById('sgrid').innerHTML = JASA.map((j) => card({ href: wa(j.msg), ext: true, cat: j.cat, title: j.title,
+  priceHtml: `${esc(j.price)}${j.unit ? ` <small>${esc(j.unit)}</small>` : ''}`, cta: 'Chat WhatsApp' })
+  .replace('<div class="thumb">', `<div class="thumb" aria-hidden="true">${j.icon}`).replace('<a class="card"', '<a class="card svc"')).join('');
+
+document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.getElementById('produk').hidden = f === 'jasa';
+  document.getElementById('jasa').hidden = f === 'produk';
+}));
+</script>
+</body>
+</html>

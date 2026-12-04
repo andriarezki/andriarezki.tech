@@ -1,0 +1,9 @@
+*.bak*
+.*.bak*
+.env
+.env.*
+.hide-mockup
+_preview/
+mockupplica/
+mockupplica-lama/
+ops/

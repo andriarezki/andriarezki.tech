@@ -1,0 +1,65 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Jadwal</title><meta name="robots" content="noindex"><meta name="description" content="Demo aplikasi dengan data contoh.">
+<style>:root{--brand:#4f46e5}@media (prefers-color-scheme:dark){:root{--brand:#818cf8}}:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--muted:#667085;--line:#e3e7ee;--bad:#c9342b;--ok:#1f8a4c;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1319;--card:#171e28;--ink:#e8edf4;--muted:#9aa7b8;--line:#273141;--bad:#ef6b62;--ok:#4cc27f;--warn:#e0a94a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font-weight:700;background:var(--brand);color:#fff;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.sm{padding:8px 12px;min-height:36px;font-size:14px}
+button:disabled{opacity:.5}.full{width:100%;margin-top:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px}
+.tabs button{flex:1;max-width:140px;background:transparent;color:var(--muted);padding:8px 4px;min-height:44px;font-size:13px}
+.tabs button.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:13px}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw}
+.err{color:var(--bad)}.ban{background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:10px;padding:8px 12px;font-size:13px;margin:8px 0}
+
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.slots button{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px 0}.slots button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme:dark){.slots button.on{color:#0f1020}button:not(.ghost):not(.tabs button):not(.slots button){color:#0f1020}}</style></head><body>
+<div class="app"><h1 id="nm">📅 Booking Jadwal</h1><p class="sub">Pilih layanan, tanggal, dan jam. Tanpa chat bolak-balik.</p><div class="ban">🧪 Ini DEMO dengan data contoh. Data hanya tersimpan di browser kamu. PIN admin demo: 1234.</div>
+<div id="v"></div></div>
+<div class="tabs" id="tabs"></div><div class="toast" id="toast" hidden></div>
+<script>
+const K='demo-booking-v1';const CFG={nama:'Barbershop Contoh',buka:9,tutup:17,libur:[0],wa:'',layanan:[{nama:'Potong rambut',harga:35000},{nama:'Potong + cuci',harga:50000},{nama:'Cukur jenggot',harga:20000}]};
+const ld=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};const sv=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const slotsOf=t=>{const [y,m,d]=t.split('-').map(Number);if(CFG.libur.includes(new Date(y,m-1,d).getDay()))return[];const taken=ld().filter(b=>b.tanggal===t&&b.status!=='Batal').map(b=>b.jam),now=new Date(),td=dstr(now),o=[];for(let h=CFG.buka;h<CFG.tutup;h++){if(taken.includes(h))continue;if(t<td||(t===td&&h<=now.getHours()))continue;o.push(h)}return o};
+const api=async(fn,...a)=>{
+ if(fn==='getConfig')return CFG;if(fn==='getSlots')return slotsOf(a[0]);
+ if(fn==='book'){const p=a[0],nama=String(p.nama||'').trim(),wa=String(p.wa||'').replace(/\D/g,'');if(!nama||wa.length<9)throw new Error('Nama dan nomor WA wajib diisi dengan benar.');if(!slotsOf(p.tanggal).includes(+p.jam))throw new Error('Jam itu baru saja terisi. Pilih jam lain.');const id='B'+Date.now().toString().slice(-8),d=ld();d.push({id,tanggal:p.tanggal,jam:+p.jam,layanan:p.layanan,nama,wa,status:'Aktif'});sv(d);return{id}}
+ if(fn==='adminList'){if(String(a[0])!=='1234')throw new Error('PIN salah. (Demo: 1234)');const td=dstr(new Date());return ld().filter(b=>b.tanggal>=td).sort((x,y)=>(x.tanggal+('0'+x.jam).slice(-2)).localeCompare(y.tanggal+('0'+y.jam).slice(-2)))}
+ if(fn==='adminBatal'){if(String(a[0])!=='1234')throw new Error('PIN salah.');const d=ld(),b=d.find(x=>x.id===a[1]);if(b)b.status='Batal';sv(d);return api('adminList',a[0])}};
+const $=s=>document.querySelector(s);let cfg={layanan:[]},tab='book',sel={},slots=null,pin='',list=null,done=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.hidden=false;t.className='toast'+(bad?' err':'');clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,3000)}
+function tabs(){$('#tabs').innerHTML=[['book','📅 Booking'],['admin','🔐 Admin']].map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';done=null;tabs();render()">${l}</button>`).join('')}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function render(){const v=$('#v');
+ if(tab==='book'){
+  if(done){v.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">✅ Booking berhasil</h2><p>${esc(done.layanan)}<br><b>${esc(done.tanggal)} · jam ${done.jam}:00</b><br>atas nama ${esc(done.nama)}</p><p class="muted">Kode: ${esc(done.id)}. ${cfg.wa?'Kalau perlu ubah jadwal, hubungi kami lewat WhatsApp.':''}</p>${cfg.wa?`<a href="https://wa.me/${cfg.wa}?text=${encodeURIComponent('Halo, saya '+done.nama+' sudah booking '+done.layanan+' tanggal '+done.tanggal+' jam '+done.jam+':00')}" target="_blank" rel="noopener"><button class="full">Konfirmasi lewat WhatsApp</button></a>`:''}<button class="full ghost" onclick="done=null;sel={};slots=null;render()">Booking lagi</button></div>`;return}
+  const today=iso(new Date());
+  v.innerHTML=`<div class="card"><label>Layanan</label><select id="sv" onchange="sel.layanan=this.value">${cfg.layanan.map(s=>`<option ${s.nama===sel.layanan?'selected':''}>${esc(s.nama)}</option>`).join('')}</select>
+   <label>Tanggal</label><input id="dt" type="date" min="${today}" value="${sel.tanggal||''}" onchange="pilihTgl(this.value)">
+   <label>Jam tersedia</label><div class="slots">${slots===null?'<span class="muted" style="grid-column:1/-1">Pilih tanggal dulu</span>':slots.length?slots.map(h=>`<button class="${sel.jam===h?'on':''}" onclick="sel.jam=${h};render()">${String(h).padStart(2,'0')}:00</button>`).join(''):'<span class="muted" style="grid-column:1/-1">Penuh atau libur. Coba tanggal lain.</span>'}</div>
+   <label>Nama</label><input id="nm2" autocomplete="name" value="${esc(sel.nama||'')}" oninput="sel.nama=this.value"><label>No. WhatsApp</label><input id="wa" inputmode="tel" placeholder="08xxxxxxxxxx" value="${esc(sel.wa||'')}" oninput="sel.wa=this.value">
+   <label>Email (opsional, untuk pengingat)</label><input id="em" type="email" value="${esc(sel.email||'')}" oninput="sel.email=this.value">
+   <button class="full" id="bk" onclick="kirim()">Booking sekarang</button></div>`}
+ if(tab==='admin'){
+  if(list===null){v.innerHTML=`<div class="card"><label>PIN admin</label><input id="pn" type="password" inputmode="numeric" value="${esc(pin)}"><button class="full" onclick="masuk()">Lihat jadwal</button></div>`;return}
+  v.innerHTML=(list.map(b=>`<div class="card row"><div><b>${String(b.jam).padStart(2,'0')}:00 · ${esc(b.nama)}</b><div class="muted">${esc(b.tanggal)} · ${esc(b.layanan)}<br>WA ${esc(b.wa)}</div></div><div style="text-align:right"><span class="pill ${b.status==='Batal'?'bad':'ok'}">${esc(b.status)}</span>${b.status==='Aktif'?`<br><button class="ghost sm" style="margin-top:6px" onclick="batal('${b.id}')">Batalkan</button>`:''}</div></div>`).join('')||'<p class="muted">Belum ada jadwal mendatang.</p>')+`<button class="ghost full" onclick="list=null;pin='';render()">Keluar</button>`}}
+async function pilihTgl(d){sel.tanggal=d;sel.jam=null;slots=null;render();try{slots=await api('getSlots',d)}catch(e){toast(e.message,1);slots=[]}render()}
+async function kirim(){const b=$('#bk');sel.layanan=sel.layanan||(cfg.layanan[0]||{}).nama;
+ if(!sel.tanggal||sel.jam==null){toast('Pilih tanggal dan jam dulu',1);return}b.disabled=true;
+ try{const r=await api('book',sel);done={...sel,id:r.id};render()}catch(e){toast(e.message,1);b.disabled=false;if(/terisi/.test(e.message)){sel.jam=null;pilihTgl(sel.tanggal)}}}
+async function masuk(){pin=$('#pn').value;try{list=await api('adminList',pin)}catch(e){toast(e.message,1);list=null}render()}
+async function batal(id){try{list=await api('adminBatal',pin,id);toast('Dibatalkan');render()}catch(e){toast(e.message,1)}}
+(async()=>{tabs();$('#v').innerHTML='<p class="muted">Memuat…</p>';try{cfg=await api('getConfig');$('#nm').textContent='📅 '+cfg.nama;sel.layanan=(cfg.layanan[0]||{}).nama}catch(e){toast(e.message,1)}render()})();
+</script></body></html>

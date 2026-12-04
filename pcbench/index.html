@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics Bench — simulator elektronika dan robotika</title>
+<meta name="description" content="Simulator interaktif: rakit Arduino Uno, hitung resistor LED, saklar transistor, driver motor, dan servo. Boleh sengaja dirusak untuk belajar. Gratis, jalan di HP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5EFE2; --card:#FBF7EE; --ink:#1B2A3A; --mute:#667585; --line:#DBD0BC;
+  --acc:#D9622B; --acc2:#B24A1C; --ok:#2E8B57; --bad:#C0392B; --warn:#C77A12; --pcb:#2C6EAE; --pcb2:#1E5489;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14202B; --card:#1B2B3A; --ink:#EDF2F6; --mute:#9DB0BF; --line:#2F4558; --acc:#F08A55; --acc2:#FFB088;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.86;pointer-events:none;z-index:-1}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav.side{border-right:2px dashed var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--paper)}
+.brand{font-family:Caveat,cursive;font-size:30px;color:var(--acc);line-height:1}
+.brand small{display:block;font-family:Nunito;font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:6px}
+.nav-h{font-size:11px;letter-spacing:.14em;color:var(--mute);margin:18px 0 6px;font-weight:800}
+.nav-b{width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+.nav-b:hover{background:rgba(217,98,43,.08)}
+.nav-b.on{background:var(--ink);color:var(--paper)}
+.nav-b b{font-family:JetBrains Mono,monospace;font-size:11px;opacity:.7;min-width:46px;padding-top:3px}
+.nav-b span{font-weight:700;font-size:14px;line-height:1.25}
+.nav-b .tick{margin-left:auto;color:var(--ok);font-weight:800;font-style:normal}
+main{padding:22px clamp(14px,3vw,36px) 60px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,34px);margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.badge{border:2px solid var(--ink);border-radius:12px;padding:6px 12px;font-family:JetBrains Mono,monospace;font-size:12px;background:var(--card);text-align:right;min-width:150px}
+.badge b{font-size:15px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+button.btn{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;text-align:left}
+button.btn:hover{background:var(--ink);color:var(--paper)}
+button.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc2)}
+button.btn.pri:hover{background:var(--acc2)}
+button.btn.on{background:var(--ink);color:var(--paper)}
+button.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stack{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.msg{margin-top:10px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-size:14px;min-height:50px}
+.msg.ok{border-color:var(--ok)} .msg.bad{border-color:var(--bad)} .msg.warn{border-color:var(--warn)}
+.msg b{display:block}
+.hint{font-size:12px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.code{background:#0F1C28;color:#CFE3F2;border-radius:12px;padding:12px;font-family:JetBrains Mono,monospace;font-size:12.5px;white-space:pre-wrap;margin-top:10px}
+.code i{color:#F2A36B;font-style:normal}.code u{color:#7ED6A5;text-decoration:none}
+label.l{display:block;font-size:12px;font-weight:800;color:var(--mute);margin:10px 0 4px;letter-spacing:.04em}
+select,input[type=range]{font:inherit}
+select{border:2px solid var(--ink);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+table.tt{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+table.tt td,table.tt th{border:2px solid var(--line);padding:5px 8px;text-align:center}
+table.tt tr.on td{background:var(--acc);color:#fff;border-color:var(--acc2)}
+.pad{cursor:pointer}
+.pad:hover circle{stroke:var(--acc);stroke-width:3}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:.12}}
+.xp{transition:transform .6s ease}
+.foot{margin-top:28px;font-size:12px;color:var(--mute)}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  nav.side{position:static;height:auto;border-right:0;border-bottom:2px dashed var(--line);padding:12px}
+  .nav-h,.brand small{display:none}
+  nav.side .list{display:flex;gap:6px;overflow:auto;padding-bottom:4px}
+  .nav-b{width:auto;white-space:nowrap;padding:7px 10px}
+  .nav-b b{display:none}
+  .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:6s!important}.xp{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="Modul">
+    <div class="brand">Robotics Bench<small>RAKIT · PANASKAN · RUSAKKAN</small></div>
+    <div class="list" id="nav"></div>
+    <div class="nav-h">TAMPILAN</div>
+    <label class="l" for="wob" style="margin-top:0">Goyangan gambar tangan</label>
+    <input type="range" id="wob" min="0" max="4" step="0.5" value="2">
+    <div class="btns"><button class="btn" id="rst" type="button">Reset progres</button></div>
+  </nav>
+  <main>
+    <div class="top">
+      <div><h1 id="h"></h1><p class="sub" id="s"></p></div>
+      <div class="badge" id="badge"></div>
+    </div>
+    <div id="view"></div>
+    <p class="foot">Simulasi sederhana untuk belajar. Nilai dan perilaku komponen disederhanakan. Selalu cek datasheet dan pakai pelindung saat mencoba rangkaian sungguhan. Dibuat oleh <a href="https://andriarezki.tech" style="color:var(--acc)">andriarezki.tech</a>.</p>
+  </main>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap id="wobmap" in="SourceGraphic" scale="2"/></filter></defs></svg>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var done=JSON.parse(store.get('rb-done')||'{}');
+function saveDone(id){if(!done[id]){done[id]=1;store.set('rb-done',JSON.stringify(done));drawNav();}}
+function badge(a,b,c){$('#badge').innerHTML=a+' <b>'+b+'</b><br>'+c}
+function say(el,html,k){el.className='msg '+(k||'');el.innerHTML=html}
+function svgEl(w,h,inner){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Diagram rangkaian">'+inner+'</svg>'}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d||1))/Math.pow(10,d||1)).toString().replace('.',',')}
+
+/* ============ FIG 01 : ARDUINO UNO ============ */
+function fig1(v){
+  var P=[
+   {id:'mcu',n:'Chip ATmega328P',x:210,y:130,w:90,h:34,c:'#222',t:'ATmega328P',tc:'#ddd'},
+   {id:'xtal',n:'Kristal 16 MHz',x:180,y:186,w:34,h:16,c:'#C9CED3',t:'16M',tc:'#222'},
+   {id:'usb',n:'Port USB-B',x:20,y:70,w:62,h:56,c:'#B8BEC4',t:'USB',tc:'#222'},
+   {id:'jack',n:'Jack DC 7-12 V',x:20,y:206,w:56,h:50,c:'#222',t:'DC',tc:'#ddd'},
+   {id:'reg',n:'Regulator 5 V',x:100,y:216,w:40,h:30,c:'#444',t:'5V',tc:'#ddd'},
+   {id:'rst',n:'Tombol reset',x:110,y:76,w:30,h:30,c:'#C0392B',t:'RST',tc:'#fff'},
+   {id:'led',n:'LED "L" (pin 13)',x:330,y:100,w:22,h:12,c:'#F2A36B',t:'',tc:'#222'},
+   {id:'hdr',n:'Header pin digital',x:200,y:34,w:200,h:16,c:'#222',t:'D0 ... D13',tc:'#ddd'}
+  ];
+  var ex={mcu:[0,-40],xtal:[-60,30],usb:[-50,-10],jack:[-50,10],reg:[0,50],rst:[0,-50],led:[40,-50],hdr:[0,-35]};
+  var st={placed:{},solder:0,usb:false,uploaded:false,explode:false,delay:500,sel:null};
+  v.innerHTML='<div class="row"><div class="card"><svg viewBox="0 0 520 300" id="b" role="img" aria-label="Papan Arduino Uno"></svg>'+
+   '<div class="btns" id="tray"></div></div>'+
+   '<div class="card"><div class="stack" id="steps"></div><div class="msg" id="m">Mulai dari PCB kosong. Pilih komponen lalu klik ke papan.</div><div class="code" id="code" hidden></div></div></div>';
+  var b=$('#b',v),m=$('#m',v);
+  var count=function(){var n=0;for(var k in st.placed)n++;return n};
+  var allPlaced=function(){return count()===P.length};
+  var tm=null;
+  function head(){
+    var status=st.uploaded?'RUNNING':(st.usb?'POWERED':(allPlaced()?'ASSEMBLED':'BARE PCB'));
+    badge('PARTS',count()+'/'+P.length+' · PAD '+st.solder+'/8','STATUS: '+status+(st.uploaded?'<br>PIN 13: <span id="pin">HIGH</span>':''));
+  }
+  function drawBoard(){
+    var h='<g filter="url(#wob)"><rect x="8" y="8" width="504" height="284" rx="16" fill="'+'#2C6EAE'+'" stroke="#16324A" stroke-width="3"/>';
+    for(var i=0;i<14;i++)h+='<rect x="'+(180+i*14)+'" y="56" width="8" height="10" fill="#E8D8A0" opacity=".9"/>';
+    for(var j=0;j<6;j++)h+='<rect x="'+(250+j*14)+'" y="270" width="8" height="10" fill="#E8D8A0" opacity=".9"/>';
+    h+='<path d="M90 150 C 150 150 150 148 205 148 M300 148 C 340 148 340 106 330 106 M140 232 L 230 232 L 230 168" stroke="#7FB1E3" stroke-width="2" fill="none" opacity=".7"/>';
+    h+='<text x="400" y="240" font-size="13" font-weight="800" fill="#EAF3FB" opacity=".9">ARDUINO UNO</text>';
+    P.forEach(function(p){
+      if(!st.placed[p.id])return;
+      var o=st.explode?ex[p.id]:[0,0];
+      h+='<g class="xp" style="transform:translate('+o[0]+'px,'+o[1]+'px)"><rect x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="4" fill="'+p.c+'" stroke="#0E1B28" stroke-width="2"'+(p.id==='led'&&st.uploaded?' style="animation:bl '+(st.delay*2/1000)+'s steps(1) infinite"':'')+'/>';
+      if(p.t)h+='<text x="'+(p.x+p.w/2)+'" y="'+(p.y+p.h/2+4)+'" text-anchor="middle" font-size="10" font-weight="800" fill="'+p.tc+'">'+p.t+'</text>';
+      h+='</g>';
+    });
+    if(allPlaced()&&!st.explode){
+      var pads=[[210,126],[300,126],[210,168],[300,168],[100,222],[140,222],[24,150],[330,118]];
+      pads.forEach(function(q,i){h+='<g class="pad" data-p="'+i+'"><circle cx="'+q[0]+'" cy="'+q[1]+'" r="6" fill="'+(i<st.solder?'#DDE3E8':'#C98A2B')+'" stroke="#0E1B28" stroke-width="1.5"/></g>'});
+    }
+    if(st.usb)h+='<rect x="-10" y="84" width="40" height="28" rx="6" fill="#444" stroke="#111" stroke-width="2"/><circle cx="440" cy="206" r="5" fill="#59E68B"/><text x="452" y="210" font-size="10" fill="#EAF3FB">ON</text>';
+    h+='</g>';b.innerHTML=h;
+    b.querySelectorAll('.pad').forEach(function(g){g.onclick=function(){
+      var i=+g.getAttribute('data-p');
+      if(i!==st.solder){say(m,'<b>Solder berurutan.</b>Mulai dari pad pertama yang masih oranye.','warn');return}
+      st.solder++;say(m,'Pad '+st.solder+' tersolder: sambungan mengkilap, bukan menggumpal.',st.solder===8?'ok':'');refresh();}});
+  }
+  function drawTray(){
+    var t=$('#tray',v);t.innerHTML='';
+    P.forEach(function(p){var x=document.createElement('button');x.type='button';x.className='btn'+(st.sel===p.id?' on':'');x.disabled=!!st.placed[p.id];x.textContent=p.n;
+      x.onclick=function(){st.sel=p.id;drawTray();say(m,'Terpilih <b>'+p.n+'</b>Klik di papan untuk memasang.','')};t.appendChild(x)});
+    b.onclick=function(e){
+      if(e.target.closest('.pad'))return;
+      if(!st.sel)return;
+      st.placed[st.sel]=1;var n=P.filter(function(q){return q.id===st.sel})[0].n;st.sel=null;
+      say(m,'<b>'+n+'</b> terpasang.'+(allPlaced()?' Semua komponen ada. Sekarang solder 8 titik (klik pad oranye berurutan).':''),allPlaced()?'ok':'');refresh();};
+  }
+  function drawSteps(){
+    var s=$('#steps',v);s.innerHTML='';
+    function add(txt,fn,cls){var x=document.createElement('button');x.type='button';x.className='btn '+(cls||'');x.textContent=txt;x.onclick=fn;s.appendChild(x)}
+    add('Bongkar jadi PCB kosong',function(){st={placed:{},solder:0,usb:false,uploaded:false,explode:false,delay:st.delay,sel:null};clearTimeout(tm);say(m,'PCB kosong lagi.','');$('#code',v).hidden=true;refresh()});
+    add('Colok / cabut USB',function(){
+      if(!allPlaced()||st.solder<8){say(m,'<b>Tidak ada reaksi.</b>'+(allPlaced()?'Pad belum selesai disolder, jalur belum tersambung.':'Komponen belum lengkap.'),'bad');return}
+      st.usb=!st.usb;if(!st.usb)st.uploaded=false;
+      say(m,st.usb?'<b>Lampu ON menyala.</b>Papan mendapat daya 5 V dari USB. Siap menerima program.':'USB dicabut, papan mati.',st.usb?'ok':'');refresh();});
+    add('Upload sketch Blink',function(){
+      if(!st.usb){say(m,'<b>Board tidak terdeteksi.</b>Colok USB dulu sebelum upload.','bad');return}
+      st.uploaded=true;saveDone('fig1');
+      say(m,'<b>Upload sukses, LED "L" berkedip.</b>Coba geser nilai delay di bawah dan upload lagi.','ok');refresh();});
+    add('Exploded view (pisahkan semua)',function(){st.explode=!st.explode;refresh()},st.explode?'on':'');
+    var c=$('#code',v);
+    if(st.usb){c.hidden=false;c.innerHTML='<u>void</u> setup() {\n  pinMode(LED_BUILTIN, OUTPUT);   <i>// pin 13</i>\n}\n<u>void</u> loop() {\n  digitalWrite(LED_BUILTIN, HIGH);\n  delay(<i id="dv">'+st.delay+'</i>);\n  digitalWrite(LED_BUILTIN, LOW);\n  delay(<i>'+st.delay+'</i>);\n}\n<input type="range" id="dl" min="100" max="2000" step="100" value="'+st.delay+'" aria-label="delay milidetik"> '+st.delay+' ms';
+      $('#dl',v).oninput=function(){st.delay=+this.value;$('#dv',v).textContent=st.delay};
+      $('#dl',v).onchange=function(){if(st.uploaded)refresh()};
+    }else c.hidden=true;
+  }
+  function refresh(){drawBoard();drawTray();drawSteps();head();clearInterval(tm);
+    if(st.uploaded){var hi=true;tm=setInterval(function(){hi=!hi;var p=$('#pin');if(p)p.textContent=hi?'HIGH':'LOW'},st.delay)}}
+  v._stop=function(){clearInterval(tm)};
+  refresh();
+}
+
+/* ============ FIG 02 : LED + RESISTOR ============ */
+function fig2(v){
+  var st={vs:5,r:220};
+  v.innerHTML='<div class="row"><div class="card"><div id="d"></div></div><div class="card">'+
+   '<label class="l" for="vs">TEGANGAN BATERAI</label><select id="vs"><option>3.3</option><option selected>5</option><option>9</option></select>'+
+   '<label class="l" for="r">RESISTOR</label><select id="r"><option value="0">Tanpa resistor (kabel langsung)</option><option>47</option><option>100</option><option selected>220</option><option>470</option><option>1000</option><option>10000</option></select>'+
+   '<div class="code" id="calc"></div><div class="msg" id="m"></div>'+
+   '<p class="hint">Rumus: R = (V sumber − V LED) ÷ I. LED merah sekitar 2 V, arus aman 10–20 mA, batas mutlak sekitar 30 mA.</p></div></div>';
+  var m=$('#m',v);
+  function draw(){
+    var vf=2,r=st.r,I=r===0?999:Math.max(0,(st.vs-vf)/r*1000),burn=I>30,dim=I<1.5;
+    var glow=burn?0:Math.min(1,I/20);
+    var h='<g filter="url(#wob)"><rect x="40" y="40" width="360" height="220" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    h+='<rect x="26" y="120" width="28" height="60" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text x="40" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">'+fmt(st.vs)+'V</text>';
+    h+='<rect x="150" y="26" width="90" height="28" rx="4" fill="#E8C98A" stroke="var(--ink)" stroke-width="3"/><text x="195" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1B2A3A">'+(r?r+' Ω':'0 Ω')+'</text>';
+    h+='<circle cx="360" cy="260" r="26" fill="'+(burn?'#333':'rgba(255,60,50,'+(0.15+glow*0.85)+')')+'" stroke="var(--ink)" stroke-width="3"/>';
+    if(glow>0.6)h+='<circle cx="360" cy="260" r="40" fill="rgba(255,80,60,.18)"/>';
+    if(burn)h+='<text x="360" y="215" text-anchor="middle" font-size="26">💨</text><text x="360" y="300" text-anchor="middle" font-size="12" font-weight="800" fill="var(--bad)">LED GOSONG</text>';
+    h+='<text x="210" y="285" font-size="12" fill="var(--mute)" text-anchor="middle">+ baterai → resistor → LED → kembali ke −</text></g>';
+    $('#d',v).innerHTML=svgEl(440,310,h);
+    $('#calc',v).innerHTML='I = ('+fmt(st.vs)+' − '+vf+') ÷ '+(r||'~0')+'\n  = <i>'+(r===0?'sangat besar':fmt(I)+' mA')+'</i>';
+    if(burn)say(m,'<b>LED terbakar.</b>'+(r===0?'Tanpa resistor tidak ada yang membatasi arus.':'Arus '+fmt(I)+' mA melebihi batas 30 mA. Pilih resistor lebih besar.'),'bad');
+    else if(dim)say(m,'<b>Hampir tidak menyala.</b>Arus hanya '+fmt(I)+' mA. Aman, tapi resistornya terlalu besar.','warn');
+    else if(I<=20.5){say(m,'<b>Pas.</b>Arus '+fmt(I)+' mA ada di zona aman dan terang. LED awet.','ok');saveDone('fig2')}
+    else say(m,'<b>Terang tapi mendekati batas.</b>'+fmt(I)+' mA memperpendek umur LED. Coba resistor sedikit lebih besar.','warn');
+    badge('ARUS','<span>'+(r===0?'∞':fmt(I))+' mA</span>','STATUS: '+(burn?'BURNED':dim?'DIM':'OK'));
+  }
+  $('#vs',v).onchange=function(){st.vs=+this.value;draw()};
+  $('#r',v).onchange=function(){st.r=+this.value;draw()};
+  draw();
+}
+
+/* ============ FIG 03 : TRANSISTOR SWITCH ============ */
+function fig3(v){
+  var st={rb:1000,hi:false,dio:false,hist:{on:false,off:false}};
+  v.innerHTML='<div class="row"><div class="card"><div id="d"></div></div><div class="card">'+
+   '<label class="l" for="rb">RESISTOR BASIS</label><select id="rb"><option value="0">Tanpa resistor</option><option value="1000" selected>1 kΩ</option><option value="10000">10 kΩ</option><option value="100000">100 kΩ</option></select>'+
+   '<div class="btns"><button class="btn" id="pin" type="button"></button><button class="btn" id="di" type="button"></button></div>'+
+   '<div class="code" id="calc"></div><div class="msg" id="m"></div>'+
+   '<p class="hint">Transistor NPN penguat arus (hFE ≈ 100). Motor butuh ±200 mA, pin Arduino hanya aman sampai ±20 mA. Basis harus menerima sekitar 4 mA agar transistor jenuh.</p></div></div>';
+  var m=$('#m',v),anim=false;
+  function calc(){
+    var Ib=st.rb===0?999:(5-0.7)/st.rb*1000;
+    var Ic=st.hi?Math.min(200,Ib*100):0;
+    return {Ib:Ib,Ic:Ic,pct:Ic/200};
+  }
+  function draw(){
+    var c=calc(),on=st.hi&&c.pct>0.02;
+    var sp=on?(2.4-1.9*c.pct).toFixed(2):0;
+    var h='<g filter="url(#wob)"><rect x="40" y="30" width="300" height="250" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    h+='<circle cx="190" cy="80" r="34" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text x="190" y="85" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">M</text>';
+    if(on)h+='<g class="spin" style="animation-duration:'+sp+'s"><rect x="186" y="50" width="8" height="26" fill="var(--acc)"/></g>';
+    if(st.dio)h+='<polygon points="250,60 275,60 262,82" fill="#7ED6A5" stroke="var(--ink)" stroke-width="2"/><text x="262" y="100" text-anchor="middle" font-size="10" fill="var(--ink)">1N4007</text>';
+    h+='<circle cx="190" cy="180" r="30" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text x="190" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">NPN</text>';
+    h+='<rect x="90" y="196" width="50" height="22" rx="3" fill="#E8C98A" stroke="var(--ink)" stroke-width="2"/><text x="115" y="212" text-anchor="middle" font-size="10" font-weight="800" fill="#1B2A3A">'+(st.rb?(st.rb>=1000?(st.rb/1000)+'k':st.rb):'0')+'Ω</text>';
+    h+='<rect x="26" y="220" width="46" height="26" rx="6" fill="'+(st.hi?'var(--acc)':'var(--card)')+'" stroke="var(--ink)" stroke-width="3"/><text x="49" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="'+(st.hi?'#fff':'var(--ink)')+'">'+(st.hi?'HIGH':'LOW')+'</text>';
+    h+='<text x="190" y="268" text-anchor="middle" font-size="12" fill="var(--mute)">pin Arduino → R basis → transistor → GND</text></g>';
+    $('#d',v).innerHTML=svgEl(380,300,h);
+    $('#pin',v).textContent='Pin Arduino: '+(st.hi?'HIGH → LOW':'LOW → HIGH');
+    $('#di',v).textContent='Dioda flyback: '+(st.dio?'terpasang':'tidak ada');$('#di',v).className='btn'+(st.dio?' on':'');
+    $('#calc',v).innerHTML='I basis = (5 − 0,7) ÷ '+(st.rb||'~0')+' = <i>'+(st.rb?fmt(c.Ib)+' mA':'sangat besar')+'</i>\nI motor ≈ <i>'+fmt(c.Ic,0)+' mA</i> dari 200 mA';
+    badge('MOTOR','<span>'+Math.round(c.pct*100)+'%</span>','STATUS: '+(on?'RUNNING':'OFF')+'<br>I BASIS: '+(st.rb?fmt(c.Ib)+' mA':'—'));
+  }
+  $('#rb',v).onchange=function(){st.rb=+this.value;draw();
+    if(st.rb===0){say(m,'<b>Pin Arduino bisa rusak.</b>Tanpa resistor basis, arus mengalir bebas dari pin ke transistor. Pin hanya aman ±20 mA.','bad')}
+    else if(st.rb>=100000){say(m,'<b>Motor nyaris tidak bergerak.</b>Arus basis terlalu kecil (0,04 mA), transistor belum menghantar cukup arus.','warn')}
+    else if(st.rb>=10000){say(m,'<b>Motor lemah.</b>Arus basis 0,43 mA hanya membuka sekitar 43 mA ke motor. Pakai resistor lebih kecil.','warn')}
+    else say(m,'<b>Resistor basis 1 kΩ ideal.</b>Arus basis ±4 mA, transistor jenuh, motor mendapat arus penuh.','ok');};
+  $('#pin',v).onclick=function(){
+    st.hi=!st.hi;draw();
+    if(st.rb===0){say(m,'<b>Pin Arduino bisa rusak.</b>Tanpa resistor basis arus tidak terbatas.','bad');return}
+    if(st.hi){st.hist.on=true;say(m,'Pin HIGH, transistor menghantar, motor berputar sesuai arus basis.','ok')}
+    else{st.hist.off=true;
+      if(!st.dio)say(m,'<b>Motor dimatikan tanpa dioda.</b>Kumparan motor melepas lonjakan tegangan (back-EMF) yang bisa merusak transistor. Pasang dioda flyback.','bad');
+      else{say(m,'<b>Mati dengan aman.</b>Dioda menyalurkan lonjakan tegangan motor sehingga transistor aman.','ok');if(st.rb===1000)saveDone('fig3')}}};
+  $('#di',v).onclick=function(){st.dio=!st.dio;draw()};
+  say(m,'Tekan tombol pin untuk menyalakan motor. Coba nilai resistor berbeda, dan matikan motor dengan dan tanpa dioda.','');
+  draw();
+}
+
+/* ============ FIG 04 : H-BRIDGE ============ */
+function fig4(v){
+  var st={a:0,b:0,pwm:200,fwd:false,rev:false};
+  v.innerHTML='<div class="row"><div class="card"><div id="d"></div></div><div class="card">'+
+   '<div class="btns"><button class="btn" id="a" type="button"></button><button class="btn" id="b" type="button"></button></div>'+
+   '<label class="l" for="pw">KECEPATAN (PWM 0–255)</label><input type="range" id="pw" min="0" max="255" value="200"><div class="hint" id="pv"></div>'+
+   '<table class="tt" id="tt"><tr><th>IN1</th><th>IN2</th><th>Motor</th></tr>'+
+   '<tr data-k="00"><td>0</td><td>0</td><td>Bebas (coast)</td></tr><tr data-k="10"><td>1</td><td>0</td><td>Maju</td></tr><tr data-k="01"><td>0</td><td>1</td><td>Mundur</td></tr><tr data-k="11"><td>1</td><td>1</td><td>Rem (brake)</td></tr></table>'+
+   '<div class="msg" id="m">Atur IN1 dan IN2, lalu geser PWM. Tugas: jalankan maju dengan PWM ≥ 128, lalu mundur.</div>'+
+   '<p class="hint">H-bridge (mis. L298N, TB6612) membalik arah arus motor. PWM mengatur kecepatan lewat lebar pulsa.</p></div></div>';
+  var m=$('#m',v);
+  function draw(){
+    var k=''+st.a+st.b,speed=(st.a!==st.b)?st.pwm/255:0,dir=(k==='10')?1:(k==='01'?-1:0);
+    var h='<g filter="url(#wob)"><rect x="30" y="30" width="320" height="220" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>';
+    h+='<circle cx="190" cy="140" r="52" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><text x="190" y="146" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">M</text>';
+    if(speed>0)h+='<g class="spin" style="animation-duration:'+(2.4-2.1*speed).toFixed(2)+'s;animation-direction:'+(dir>0?'normal':'reverse')+'"><rect x="186" y="96" width="8" height="34" fill="var(--acc)"/></g>';
+    h+='<text x="190" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="'+(k==='11'?'var(--bad)':'var(--ink)')+'">'+({'00':'bebas','10':'MAJU →','01':'← MUNDUR','11':'REM'})[k]+'</text>';
+    h+='<text x="62" y="68" font-size="12" font-weight="800" fill="var(--ink)">IN1 = '+st.a+'</text><text x="62" y="240" font-size="12" font-weight="800" fill="var(--ink)">IN2 = '+st.b+'</text></g>';
+    $('#d',v).innerHTML=svgEl(380,280,h);
+    $('#a',v).textContent='IN1: '+st.a;$('#b',v).textContent='IN2: '+st.b;$('#a',v).className='btn'+(st.a?' on':'');$('#b',v).className='btn'+(st.b?' on':'');
+    $('#pv',v).textContent='PWM = '+st.pwm+' ('+Math.round(st.pwm/255*100)+'% daya rata-rata)';
+    v.querySelectorAll('#tt tr[data-k]').forEach(function(r){r.className=r.getAttribute('data-k')===k?'on':''});
+    badge('MOTOR','<span>'+(dir>0?'MAJU':dir<0?'MUNDUR':'—')+'</span>','PWM: '+st.pwm+'<br>STATUS: '+(k==='11'?'BRAKE':speed>0?'RUNNING':'STOP'));
+    if(k==='11')say(m,'<b>IN1 dan IN2 sama-sama 1: rem.</b>Kedua terminal motor dihubung ke positif, motor berhenti cepat. Bukan error, tapi bukan "maju".','warn');
+    else if(dir&&st.pwm<30)say(m,'<b>Arah benar tapi PWM terlalu kecil.</b>Motor kurang tenaga untuk mulai berputar. Naikkan PWM.','warn');
+    if(dir>0&&st.pwm>=128)st.fwd=true;
+    if(dir<0&&st.pwm>=128)st.rev=true;
+    if(st.fwd&&st.rev){say(m,'<b>Selesai.</b>Kamu menjalankan motor maju dan mundur dengan kecepatan cukup. Ingat: H-bridge butuh catu daya motor terpisah dari Arduino.','ok');saveDone('fig4')}
+    else if(dir&&st.pwm>=30&&k!=='11')say(m,'Motor '+(dir>0?'maju':'mundur')+' di '+Math.round(speed*100)+'% kecepatan.'+(st.fwd?' Sekarang coba mundur.':''),'');
+  }
+  $('#a',v).onclick=function(){st.a=1-st.a;draw()};$('#b',v).onclick=function(){st.b=1-st.b;draw()};
+  $('#pw',v).oninput=function(){st.pwm=+this.value;draw()};
+  draw();
+}
+
+/* ============ FIG 05 : SERVO ============ */
+function fig5(v){
+  var st={pw:1.5,ok:false};
+  v.innerHTML='<div class="row"><div class="card"><div id="d"></div></div><div class="card">'+
+   '<label class="l" for="pw">LEBAR PULSA (ms)</label><input type="range" id="pw" min="0.3" max="2.7" step="0.1" value="1.5">'+
+   '<div class="code" id="calc"></div><div class="msg" id="m">Geser pulsa. Tugas: arahkan servo ke 90° (tengah).</div>'+
+   '<p class="hint">Servo hobi membaca pulsa tiap 20 ms (50 Hz). Lebar pulsa 0,5 ms = 0°, 1,5 ms = 90°, 2,5 ms = 180°. Di luar rentang, servo bisa menabrak batas gigi dan panas.</p></div></div>';
+  var m=$('#m',v);
+  function draw(){
+    var pw=st.pw,ang=Math.max(0,Math.min(180,(pw-0.5)/2*180)),out=pw<0.5||pw>2.5;
+    var rad=(180-ang)*Math.PI/180,cx=200,cy=200,x2=cx+110*Math.cos(rad),y2=cy-110*Math.sin(rad);
+    var h='<g filter="url(#wob)"><path d="M70 200 A130 130 0 0 1 330 200" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>';
+    h+='<rect x="150" y="196" width="100" height="70" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><circle cx="200" cy="200" r="12" fill="var(--ink)"/>';
+    h+='<line x1="200" y1="200" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(out?'var(--bad)':'var(--acc)')+'" stroke-width="10" stroke-linecap="round"/>';
+    h+='<text x="200" y="250" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">'+Math.round(ang)+'°</text>';
+    var w=Math.min(300,pw/20*300);
+    h+='<path d="M50 300 H'+(50)+' V280 H'+(50+w)+' V300 H350" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="200" y="322" text-anchor="middle" font-size="11" fill="var(--mute)">satu siklus 20 ms, pulsa '+fmt(pw)+' ms</text></g>';
+    $('#d',v).innerHTML=svgEl(400,335,h);
+    $('#calc',v).innerHTML='sudut = (pulsa − 0,5) ÷ 2 × 180°\n       = <i>'+Math.round(ang)+'°</i>\n\nmyservo.write(<i>'+Math.round(ang)+'</i>);';
+    badge('SERVO','<span>'+Math.round(ang)+'°</span>','PULSA: '+fmt(pw)+' ms<br>STATUS: '+(out?'OUT OF RANGE':'OK'));
+    if(out)say(m,'<b>Di luar rentang 0,5–2,5 ms.</b>Servo mencoba melewati batas mekaniknya, berdengung dan boros arus. Jangan dibiarkan.','bad');
+    else if(Math.abs(ang-90)<3){say(m,'<b>Tepat 90°.</b>Pulsa 1,5 ms adalah posisi tengah.','ok');saveDone('fig5')}
+    else say(m,'Sudut '+Math.round(ang)+'°. Cari posisi tengah (90°).','');
+  }
+  $('#pw',v).oninput=function(){st.pw=+this.value;draw()};
+  draw();
+}
+
+/* ============ router ============ */
+var MODS=[
+ {id:'fig1',g:'MULAI DI SINI',n:'Fig 01',t:'Arduino Uno',h:'Rakit Arduino Uno, bagian demi bagian',s:'Mulai dari PCB kosong. Pasang komponen, solder, colok USB, upload sketch Blink, lalu pisahkan semua dalam tampilan exploded.',f:fig1},
+ {id:'fig2',g:'BULAN 1 · ELEKTRONIKA',n:'Fig 02',t:'LED + resistor',h:'LED dan resistor: kenapa wajib ada',s:'Hitung resistor yang tepat. Sengaja boleh dibakar: pilih tanpa resistor dan lihat apa yang terjadi.',f:fig2},
+ {id:'fig3',g:'',n:'Fig 03',t:'Saklar transistor',h:'Transistor sebagai saklar motor',s:'Pin Arduino terlalu lemah untuk motor. Pakai transistor, atur resistor basis, dan pahami kenapa dioda flyback penting.',f:fig3},
+ {id:'fig4',g:'BULAN 2 · MOTOR',n:'Fig 04',t:'Driver motor H-bridge',h:'Driver motor: arah dan kecepatan',s:'Atur IN1, IN2, dan PWM untuk maju, mundur, bebas, dan rem.',f:fig4},
+ {id:'fig5',g:'',n:'Fig 05',t:'Servo & PWM',h:'Servo dan lebar pulsa',s:'Servo tidak digerakkan oleh tegangan, tapi oleh lebar pulsa. Atur sampai tepat 90°.',f:fig5}
+];
+var cur=0,view=null;
+function drawNav(){
+  var n=$('#nav');n.innerHTML='';
+  MODS.forEach(function(m,i){
+    if(m.g){var g=document.createElement('div');g.className='nav-h';g.textContent=m.g;n.appendChild(g)}
+    var b=document.createElement('button');b.type='button';b.className='nav-b'+(i===cur?' on':'');
+    b.innerHTML='<b>'+m.n+'</b><span>'+m.t+'</span>'+(done[m.id]?'<em class="tick">✓</em>':'');
+    b.onclick=function(){go(i)};n.appendChild(b);
+  });
+}
+function go(i){
+  var v=$('#view');if(v._stop)v._stop();
+  cur=i;var m=MODS[i];$('#h').textContent=m.h;$('#s').textContent=m.s;
+  badge('MODUL',(i+1)+'/'+MODS.length,done[m.id]?'SELESAI':'BELUM');
+  v.innerHTML='';v._stop=null;m.f(v);drawNav();
+  try{history.replaceState(null,'','#'+m.id)}catch(e){}
+}
+$('#rst').onclick=function(){done={};store.set('rb-done','{}');go(cur)};
+$('#wob').oninput=function(){$('#wobmap').setAttribute('scale',this.value)};
+var hsh=(location.hash||'').slice(1),idx=MODS.map(function(m){return m.id}).indexOf(hsh);
+go(idx>-1?idx:0);
+})();
+</script>
+</body>
+</html>

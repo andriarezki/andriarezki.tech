@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Match Tagger</title>
+<style>
+:root{--bg:#F3EDE2;--fg:#1F2A44;--mut:#6B6455;--card:#fff;--line:#1F2A4422;--ac:#C77A12;--a:#1F4E9E;--b:#2E8B3E;--pitch:#3E8E4E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15192A;--fg:#ECE6DA;--mut:#A39C8D;--card:#1F2438;--line:#ECE6DA22;--pitch:#2D6B3A}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;padding:10px 12px 90px;max-width:520px;margin:auto;user-select:none}
+.row{display:flex;gap:8px;align-items:center}
+.card{background:var(--card);border-radius:14px;padding:10px;margin-top:10px;box-shadow:0 4px 14px #0000000d}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 8px;background:var(--line);color:var(--fg);flex:1;touch-action:manipulation}
+button.on{outline:3px solid var(--ac)}
+button:active{transform:scale(.97)}
+.clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;min-width:118px;text-align:center}
+.sm{flex:0 0 auto;padding:10px 12px;font-size:13px}
+.team{color:#fff;font-size:17px;padding:14px}
+#tA{background:var(--a)}#tB{background:var(--b)}
+.team.off{opacity:.35}
+svg{width:100%;display:block;border-radius:12px;touch-action:manipulation}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.acts button{padding:16px 4px}
+.out{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.out.show{display:grid}
+.out button{background:var(--ac);color:#fff}
+input{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.log{font-size:13px;max-height:220px;overflow:auto}
+.log div{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--line)}
+.log b{font-weight:700}
+.mut{color:var(--mut);font-size:12px}
+.stat{display:grid;grid-template-columns:1fr repeat(4,auto);gap:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:10px 12px;display:flex;gap:8px;box-shadow:0 -4px 14px #00000014}
+.bar button{padding:12px 4px;font-size:14px}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:20px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+#toast.show{opacity:1}
+</style></head><body>
+
+<div class="row" style="justify-content:space-between">
+  <div><b>Match Tagger</b> <span class="mut" id="match"></span></div>
+  <button class="sm" onclick="setup()">⚙︎</button>
+</div>
+
+<div class="card">
+  <div class="row">
+    <button class="sm" id="half" onclick="toggleHalf()">Babak 1</button>
+    <div class="clock" id="clock">00:00</div>
+    <button class="sm" id="play" onclick="play()">▶︎</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="sm" onclick="adj(-60)">−1m</button><button class="sm" onclick="adj(-5)">−5s</button>
+    <button class="sm" onclick="adj(5)">+5s</button><button class="sm" onclick="adj(60)">+1m</button>
+    <button class="sm" onclick="setMin()">set menit</button>
+  </div>
+</div>
+
+<div class="row" style="margin-top:10px">
+  <button class="team" id="tA" onclick="pickTeam(0)">A</button>
+  <button class="team off" id="tB" onclick="pickTeam(1)">B</button>
+</div>
+
+<div class="card" style="padding:6px">
+  <svg id="pitch" viewBox="0 -1 68 56" onclick="tapPitch(event)">
+    <rect y="-1" width="68" height="57" fill="var(--pitch)"/>
+    <g fill="none" stroke="#ffffffcc" stroke-width=".4">
+      <rect x=".5" y=".5" width="67" height="104"/>
+      <line x1="0" y1="52.5" x2="68" y2="52.5"/><circle cx="34" cy="52.5" r="9.15"/>
+      <rect x="13.84" y=".5" width="40.32" height="16.5"/><rect x="24.84" y=".5" width="18.32" height="5.5"/>
+      <rect x="13.84" y="88" width="40.32" height="16.5"/><rect x="24.84" y="99" width="18.32" height="5.5"/>
+      <rect x="30.34" y="-1" width="7.32" height="1.5" fill="#fff"/>
+    </g>
+    <circle cx="34" cy="11" r=".6" fill="#fff"/>
+    <text x="34" y="49" font-size="2.6" fill="#ffffffaa" text-anchor="middle">↑ setengah lapangan lawan · arah serang ↑</text>
+    <g id="dots"></g>
+    <circle id="mark" r="1.6" fill="var(--ac)" stroke="#fff" stroke-width=".5" style="display:none"/>
+  </svg>
+</div>
+
+<input id="player" placeholder="Nama pemain (opsional)" style="margin-top:10px">
+
+<div class="acts">
+  <button onclick="act('tembakan')">🎯 Tembakan</button>
+  <button onclick="act('masuk_kotak')">📦 Masuk kotak</button>
+  <button onclick="act('rebut_bola')">🦶 Rebut bola</button>
+  <button onclick="act('pojok')">🚩 Pojok</button>
+  <button onclick="act('kartu')">🟨 Kartu</button>
+  <button onclick="act('ganti')">🔁 Ganti</button>
+</div>
+<div class="out" id="out"></div>
+
+<div class="card"><div class="stat" id="stat"></div></div>
+<div class="card"><div class="row" style="justify-content:space-between"><b>Log</b><span class="mut" id="cnt"></span></div><div class="log" id="log"></div></div>
+<p class="mut" style="margin-top:10px">Data tersimpan di HP ini. Export CSV lalu upload ke Colab. Koordinat: lapangan 105×68 m, yang ditampilkan setengah lapangan lawan, tim terpilih menyerang ke atas.</p>
+
+<div class="bar">
+  <button onclick="undo()">↶ Undo</button>
+  <button onclick="exportCsv()">⬇ CSV</button>
+  <button onclick="share()">📤 Kirim</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const K = 'tagger-v1';
+let S = { teams: ['PSPS', 'PSMS'], team: 1, half: 1, base: 0, startedAt: null, ev: [] };
+try { Object.assign(S, JSON.parse(localStorage.getItem(K)) || {}); } catch (e) {}
+S.startedAt = null;   // jam selalu berhenti saat halaman dibuka ulang
+let pos = null, pending = null;
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1200); };
+const vib = () => navigator.vibrate && navigator.vibrate(30);
+
+function secs() { return S.base + (S.startedAt ? (Date.now() - S.startedAt) / 1000 : 0); }
+function minute() { return Math.floor(secs() / 60) + 1; }   // detik 0–59 = menit 1, seperti papan skor
+function tick() {
+  const s = Math.max(0, Math.floor(secs()));
+  $('clock').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+setInterval(tick, 250);
+function play() {
+  if (S.startedAt) { S.base = secs(); S.startedAt = null; } else S.startedAt = Date.now();
+  $('play').textContent = S.startedAt ? '❚❚' : '▶︎'; save();
+}
+function adj(d) { S.base = Math.max(0, S.base + d); tick(); save(); }
+function setMin() {
+  const m = prompt('Menit sekarang di layar (misal 37):'); if (m === null || isNaN(+m)) return;
+  S.base = +m * 60; if (S.startedAt) S.startedAt = Date.now(); tick(); save();
+}
+function toggleHalf() {
+  S.half = S.half === 1 ? 2 : 1;
+  if (S.half === 2 && secs() < 45 * 60) { S.base = 45 * 60; if (S.startedAt) S.startedAt = Date.now(); }
+  $('half').textContent = 'Babak ' + S.half; tick(); save();
+}
+function pickTeam(i) { S.team = i; drawTeams(); drawDots(); save(); }
+function drawTeams() {
+  $('tA').textContent = S.teams[0]; $('tB').textContent = S.teams[1];
+  $('tA').classList.toggle('off', S.team !== 0); $('tB').classList.toggle('off', S.team !== 1);
+  $('match').textContent = S.teams.join(' vs ');
+}
+function setup() {
+  const a = prompt('Tim 1:', S.teams[0]); if (!a) return;
+  const b = prompt('Tim 2:', S.teams[1]); if (!b) return;
+  S.teams = [a.trim(), b.trim()];
+  if (S.ev.length && confirm('Mulai laga baru? Log lama dihapus (export dulu kalau perlu).')) { S.ev = []; S.base = 0; S.half = 1; }
+  drawTeams(); render(); save();
+}
+
+// Layar: atas = gawang lawan. x = 0..105 dari gawang sendiri ke gawang lawan, y = 0 di sisi kanan penyerang.
+function tapPitch(e) {
+  const r = $('pitch').getBoundingClientRect();
+  const sx = (e.clientX - r.left) / r.width * 68, sy = (e.clientY - r.top) / r.height * 56 - 1;
+  pos = { x: +(105 - sy).toFixed(1), y: +(68 - sx).toFixed(1) };
+  const m = $('mark'); m.setAttribute('cx', sx); m.setAttribute('cy', sy); m.style.display = '';
+  vib();
+}
+
+const OUT = { tembakan: ['gol', 'tepat', 'melenceng', 'diblok'], pojok: ['bahaya', 'aman'], kartu: ['kuning', 'merah'] };
+function act(a) {
+  const butuhPos = ['tembakan', 'masuk_kotak', 'rebut_bola'].includes(a);
+  if (butuhPos && !pos) { toast('Tap lokasi di lapangan dulu'); return; }
+  if (OUT[a]) {
+    pending = { a, menit: minute() };
+    const o = $('out'); o.innerHTML = '';
+    OUT[a].forEach(h => { const b = document.createElement('button'); b.textContent = h; b.onclick = () => commit(a, h, 0, pending.menit); o.appendChild(b); });
+    if (a === 'tembakan') { const b = document.createElement('button'); b.textContent = 'gol 🗣 sundul'; b.style.gridColumn = 'span 2'; b.onclick = () => commit(a, 'gol', 1, pending.menit); o.appendChild(b);
+      const c = document.createElement('button'); c.textContent = 'sundul (tdk gol)'; c.style.gridColumn = 'span 2'; c.onclick = () => commit(a, 'tepat', 1, pending.menit); o.appendChild(c); }
+    o.classList.add('show');
+  } else commit(a, a === 'ganti' ? '' : 'ya', 0, minute());
+}
+function commit(a, hasil, kepala, menit) {
+  let x = '', y = '';
+  if (a === 'pojok') { x = 105; y = 0; }
+  else if (pos && a !== 'kartu' && a !== 'ganti') { x = pos.x; y = pos.y; }
+  S.ev.push({ menit, tim: S.teams[S.team], pemain: $('player').value.trim(), aksi: a, x, y, hasil, kepala, catatan: '' });
+  $('player').value = ''; pos = null; pending = null; $('mark').style.display = 'none';
+  $('out').classList.remove('show'); vib(); toast(`${menit}' ${a} ${hasil}`); render(); save();
+}
+function undo() { const e = S.ev.pop(); if (e) toast('hapus: ' + e.aksi); render(); save(); }
+function del(i) { if (confirm('Hapus baris ini?')) { S.ev.splice(i, 1); render(); save(); } }
+
+function drawDots() {
+  const t = S.teams[S.team], col = { tembakan: '#fff', masuk_kotak: '#FFD166', rebut_bola: '#7BDFF2' };
+  $('dots').innerHTML = S.ev.filter(e => e.tim === t && e.x !== '' && e.aksi !== 'pojok')
+    .map(e => `<circle cx="${68 - e.y}" cy="${105 - e.x}" r="${e.hasil === 'gol' ? 1.4 : .9}" fill="${e.hasil === 'gol' ? 'var(--ac)' : col[e.aksi]}" opacity=".85"/>`).join('');
+}
+function render() {
+  const L = S.ev.map((e, i) => [e, i]).reverse().slice(0, 40);
+  $('log').innerHTML = L.map(([e, i]) => `<div onclick="del(${i})"><span><b>${e.menit}'</b> ${e.tim} · ${e.aksi.replace('_', ' ')}${e.hasil && e.hasil !== 'ya' ? ' · ' + e.hasil : ''}${e.kepala ? ' 🗣' : ''}${e.pemain ? ' · ' + e.pemain : ''}</span><span class="mut">✕</span></div>`).join('') || '<p class="mut">Belum ada data. Tap lapangan → pilih aksi.</p>';
+  $('cnt').textContent = S.ev.length + ' kejadian';
+  const A = ['tembakan', 'masuk_kotak', 'pojok', 'rebut_bola'];
+  $('stat').innerHTML = '<span></span>' + ['🎯', '📦', '🚩', '🦶'].map(s => `<span>${s}</span>`).join('') +
+    S.teams.map(t => `<b>${t}</b>` + A.map(a => `<span>${S.ev.filter(e => e.tim === t && e.aksi === a).length}</span>`).join('')).join('');
+  drawTeams(); drawDots(); tick();
+  $('half').textContent = 'Babak ' + S.half; $('play').textContent = S.startedAt ? '❚❚' : '▶︎';
+}
+
+function csv() {
+  const k = ['menit', 'tim', 'pemain', 'aksi', 'x', 'y', 'hasil', 'kepala', 'catatan'];
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  return k.join(',') + '\n' + S.ev.map(e => k.map(c => q(e[c])).join(',')).join('\n') + '\n';
+}
+function fname() { return 'tagging-' + S.teams.join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '') + '.csv'; }
+function exportCsv() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv()], { type: 'text/csv' })); a.download = fname(); a.click();
+}
+async function share() {
+  const f = new File([csv()], fname(), { type: 'text/csv' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: fname() });
+    else { await navigator.clipboard.writeText(csv()); toast('CSV disalin'); }
+  } catch (e) {}
+}
+render();
+</script>
+</body></html>

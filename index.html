@@ -7,7 +7,7 @@
 <meta property="og:title" content="Andria Rezki — IT Systems & Database">
 <meta property="og:description" content="Portfolio: apps built, skills, experience and research.">
 <meta property="og:url" content="https://andriarezki.tech/">
-<meta name="theme-color" content="#08121f">
+<meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308121f'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%2348d6aa' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
 <title>Andria Rezki Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,6 +270,49 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
 </style>
 
 <style>html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style id="malam">
+/* Tema "MALAM": hitam, putih tulang, oranye menyala. Judul tebal sempit, ticker, sudut tajam. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap");
+:root{--bg:#0E0E10;--panel:#17171A;--line:#2C2C31;--fg:#ECE6DA;--muted:#A59F93;--accent:#FF5B1A;--amber:#FF5B1A;
+  --f-display:"Anton","Impact",sans-serif;--f-body:"Inter","Segoe UI",system-ui,sans-serif}
+#net,.grid-bg{display:none!important}
+body{letter-spacing:.005em}
+h1,h2{text-transform:uppercase;letter-spacing:.005em;font-weight:400}
+h1{font-size:clamp(56px,10vw,132px);line-height:.92;margin:22px 0 14px}
+h1 .deg{font-family:var(--f-body);font-weight:600;color:var(--accent);letter-spacing:.06em;font-size:.2em;vertical-align:1.6em}
+h2{font-size:clamp(34px,5vw,56px);line-height:1}
+h3{font-family:var(--f-display);font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+.role{font-family:var(--f-body);font-weight:600;color:var(--fg);text-transform:uppercase;letter-spacing:.08em}
+.role #typed{background:var(--accent);color:#0E0E10;padding:2px 10px}
+.role .cur{background:var(--accent)}
+.eyebrow{color:var(--fg)}
+.eyebrow::before{background:var(--accent);height:3px;width:34px}
+.btn{border-radius:0;font-family:var(--f-body);font-weight:700;letter-spacing:.1em;padding:14px 24px}
+.btn.pri{background:var(--accent);color:#0E0E10;border-color:var(--accent)}
+.btn.sec{color:var(--fg);border-color:var(--fg)}
+.btn:hover{box-shadow:6px 6px 0 var(--fg);transform:translate(-3px,-3px)}
+.console,.prod,.kpi,.job,.facts,.lang{border-radius:2px}
+.console::after{display:none}
+.kpi .num,.uptime,.prod .pr b{font-family:var(--f-display);font-weight:400}
+.kpi .num{font-size:72px}
+.logo{font-family:var(--f-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.logo i{border-radius:0;box-shadow:none;animation:none}
+.links a,.sec-h code,.c-label,.fact b{font-family:var(--f-body);font-weight:600}
+nav{border-bottom:3px solid var(--accent)}
+section{border-top:1px solid var(--line)}
+.ticker{overflow:hidden;background:var(--accent);color:#0E0E10;margin:8px calc(50% - 50vw) 0;padding:12px 0;transform:rotate(-1deg);position:relative;z-index:2}
+.ticker div{display:flex;width:max-content;animation:tick 28s linear infinite}
+.ticker span{font:400 22px var(--f-display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-right:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+.side{display:grid;gap:22px;min-width:0}
+.me{margin:0;position:relative;max-width:420px;justify-self:end;width:100%}
+.me::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--accent);z-index:0}
+.me img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border:3px solid var(--fg)}
+.me figcaption{position:absolute;z-index:2;left:-10px;bottom:22px;background:var(--fg);color:#0E0E10;font:400 18px var(--f-display);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px}
+@media (max-width:760px){.me{justify-self:start;max-width:320px;margin-right:18px}}
+</style>
+
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
@@ -286,6 +329,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       <a href="#projects"><span data-l="en">projects</span><span data-l="id">aplikasi</span></a>
       <a href="#shop"><span data-l="en">shop</span><span data-l="id">toko</span></a>
       <a href="#research"><span data-l="en">research</span><span data-l="id">riset</span></a>
+      <a href="/belajar/"><span data-l="en">learning</span><span data-l="id">belajar</span></a>
       <a href="#contact"><span data-l="en">contact</span><span data-l="id">kontak</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
@@ -302,8 +346,8 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       <h1>Andria Rezki <span class="deg">M.Kom</span></h1>
       <div class="role" aria-live="polite"><span id="typed">IT Systems &amp; Database</span><span class="cur"></span></div>
       <p class="lede">
-        <span data-l="en">I keep research systems and data running. For 7+ years I have run the servers, network, databases and IT support behind the Research &amp; Development division of a large agribusiness company.</span>
-        <span data-l="id">Saya menjaga sistem dan data riset tetap berjalan. Selama 7+ tahun saya mengelola server, jaringan, database, dan dukungan IT untuk divisi Research &amp; Development sebuah perusahaan agribisnis besar.</span>
+        <span data-l="en">I keep research systems and data running. For 7+ years I have run the servers, network, security, backups, IT budget and vendors behind the Research &amp; Development division of a large agribusiness company.</span>
+        <span data-l="id">Saya menjaga sistem dan data riset tetap berjalan. Selama 7+ tahun saya mengelola server, jaringan, keamanan, backup, budget IT, dan vendor untuk divisi Research &amp; Development sebuah perusahaan agribisnis besar.</span>
       </p>
       <div class="cta">
         <a class="btn pri" href="#contact"><span data-l="en">Get in touch</span><span data-l="id">Hubungi saya</span></a>
@@ -311,6 +355,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       </div>
     </div>
 
+    <div class="side"><figure class="me"><img src="andria-malam.jpg" alt="Andria Rezki" width="960" height="960"><figcaption>Andria Rezki</figcaption></figure>
     <div class="console" aria-label="System status">
       <div class="c-head"><span>andria@rnd:~$ status</span><span class="ok">ONLINE</span></div>
       <div class="c-label"><span data-l="en">Service uptime since Aug 2019</span><span data-l="id">Masa layanan sejak Agu 2019</span></div>
@@ -323,9 +368,10 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
         <span><span data-l="en">Server-related issues</span><span data-l="id">Masalah server</span></span><span class="c-val">−20%</span>
         <div class="meter"><span style="--w:20%"></span></div>
       </div>
-      <div class="c-foot">apps built: 8 · roles: sysadmin · netadmin · dba · webdev · it-support</div>
-    </div>
+      <div class="c-foot">apps built: 8 · roles: sysadmin · netadmin · dba · webdev · ai-search</div>
+    </div></div>
   </header>
+  <div class="ticker" aria-hidden="true"><div><span>IT Systems ✦ Database ✦ Monitoring ✦ Web Apps ✦ AI &amp; Data Automation ✦ Open for projects ✦</span><span>IT Systems ✦ Database ✦ Monitoring ✦ Web Apps ✦ AI &amp; Data Automation ✦ Open for projects ✦</span><span>IT Systems ✦ Database ✦ Monitoring ✦ Web Apps ✦ AI &amp; Data Automation ✦ Open for projects ✦</span><span>IT Systems ✦ Database ✦ Monitoring ✦ Web Apps ✦ AI &amp; Data Automation ✦ Open for projects ✦</span></div></div>
 
   <section id="about">
     <div class="sec-h"><code>/01 whoami</code><h2><span data-l="en">About</span><span data-l="id">Tentang Saya</span></h2></div>
@@ -468,6 +514,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       <button type="button" class="chip" data-p="ops" aria-pressed="false">monitoring &amp; operations</button>
       <button type="button" class="chip" data-p="data" aria-pressed="false">data &amp; analytics</button>
       <button type="button" class="chip" data-p="report" aria-pressed="false">reporting portals</button>
+      <button type="button" class="chip" data-p="ai" aria-pressed="false">AI &amp; full-stack</button>
     </div>
     <div class="projects" id="projList"></div>
   </section>
@@ -539,7 +586,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
     </div>
   </section>
 
-  <footer><span>© 2026 Andria Rezki</span><span>status: <span style="color:var(--accent)">available for new roles</span></span></footer>
+  <footer><span>© 2026 Andria Rezki</span><span>status: <span style="color:var(--accent)">open for projects</span></span></footer>
 </main>
 
 <script src="https://unpkg.com/lucide@0.452.0/dist/umd/lucide.min.js"></script>
@@ -577,7 +624,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
   setLang(lang);
 
   /* typed role */
-  var roles = ['IT Systems & Database','Server Administration','Network Administration','Database Development','Web Applications','IT Support'];
+  var roles = ['IT Systems & Database','Server Administration','Network Administration','Database Development','Web Applications','AI Search (RAG) Integration'];
   var typed = document.getElementById('typed');
   if(!reduce){
     var ri=0, ci=roles[0].length, del=true;
@@ -620,30 +667,41 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
 
   /* skill rack: [name, detail, group, level 1-5, icon, flag] flag: hot = in high demand, learn = currently learning */
   var skills = [
-    ['Server Administration','security protocols · maintenance','infra',5,'server'],
-    ['Network Administration','LAN · Wi-Fi · intranet','infra',4,'network'],
+    ['Server Administration','Windows Server · patching · maintenance SOP','infra',5,'server'],
+    ['Capacity Planning','storage growth forecast · RAID sizing · hardware refresh','infra',4,'gauge'],
+    ['Network Administration','LAN · Wi-Fi · intranet · FortiGate & MikroTik sites','infra',4,'network'],
+    ['Network Troubleshooting & File Sharing','SMB shares & permissions · drive mapping · link & NIC diagnostics','infra',4,'cable'],
     ['IT Monitoring & Observability','uptime · incidents · alerting','infra',5,'activity','hot'],
     ['Security & Hardening','access control · patching · SSL','infra',4,'shield-check','hot'],
+    ['Windows Event Log & Access Auditing','Event Viewer · wevtutil · Get-WinEvent · RDP session & logon audit trail','infra',3,'file-search','hot'],
     ['IT End-User Support','hardware · software · troubleshooting','infra',5,'headset'],
     ['Application Deployment','rollout · configuration · offline installers','infra',4,'rocket'],
     ['Docker & Compose','containerized services in production','infra',3,'container','hot'],
     ['Nginx · Reverse Proxy & SSL','virtual hosts · Let\u2019s Encrypt · basic auth','infra',3,'globe'],
     ['SQL & Database Design','schema · optimization · tuning','data',5,'database'],
-    ['Data Management & Backup','integrity · recovery','data',5,'hard-drive'],
+    ['Data Management & Backup','3-2-1 backup · MySQL dump & repair · restore testing','data',5,'hard-drive'],
+    ['Data Recovery & Incident Response','NTFS recovery · multi-TB recovery to network storage · retention-based selection','data',4,'life-buoy'],
     ['Data Analytics & BI Dashboards','KPIs · charts · Excel/CSV pipelines','data',4,'chart-pie','hot'],
     ['Machine Learning (KNN)','classification · published research','data',3,'brain','hot'],
     ['Python Automation','monitoring agent · scripts','data',3,'terminal','hot'],
     ['Workflow Automation (n8n)','webhooks · scheduled reports · alerts','data',3,'workflow','hot'],
-    ['Full-Stack Web Development','PHP · Node.js · JavaScript · MySQL','dev',4,'code','hot'],
+    ['Google Apps Script','Sheets → Forms generator · timed, scored multi-section tests · AI-assisted','data',2,'file-spreadsheet'],
+    ['Full-Stack Web Development','React · TypeScript · Node.js/Express · PHP · MySQL','dev',4,'code','hot'],
     ['REST API Design','web ↔ mobile contracts','dev',3,'plug'],
-    ['AI Integration (LLM)','AI assistant in QA console · AI coding agent ops','dev',3,'sparkles','hot'],
+    ['System Analysis & Solution Design','requirements · business process · solution design','dev',4,'drafting-compass'],
+    ['System Integration','API & data-import integration between internal systems','dev',3,'blocks'],
+    ['AI Integration (LLM)','AI assistant in QA console · AI coding agent ops · RAG: hybrid BM25 + embeddings, cited answers, offline local models, PDF & Word ingest','dev',3,'sparkles','hot'],
+    ['Local LLM (Ollama)','self-hosted models · RAG answers on a small CPU box · tested 2026','dev',2,'cpu','hot'],
     ['CMS / WordPress','sites · content management','dev',4,'layout-grid'],
-    ['Budget Preparation','annual CAPEX/OPEX planning','pro',4,'wallet'],
+    ['Budget Preparation','CAPEX/OPEX · infrastructure refresh proposals','pro',4,'wallet'],
     ['Conference Committee','international events','pro',3,'presentation'],
+    ['IT Governance & SOP','policy · SOP · SLA · risk management · documentation','pro',4,'clipboard-check'],
     ['Stakeholder Communication','researchers · non-technical users','pro',4,'users'],
     ['Cloud (Azure / AWS)','learning · 2026','learn',1,'cloud','learn'],
     ['Kubernetes','learning · 2026','learn',1,'boxes','learn'],
     ['Power BI','learning · 2026','learn',2,'chart-column','learn'],
+    ['Python Data Analysis (pandas)','football analytics · Colab · learning 2026','learn',2,'chart-line','learn'],
+    ['Ethical Web Scraping','robots.txt · BeautifulSoup · learning 2026','learn',1,'scan-search','learn'],
     ['Cybersecurity (SOC / Zero Trust)','learning · 2026','learn',1,'lock','learn']
   ];
   var rack = document.getElementById('rack');
@@ -667,13 +725,15 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
     ['linux','Linux','server os','#FCC624',['linux']],
     ['docker','Docker','containers','#2496ED',['docker']],
     ['nginx','Nginx','reverse proxy · ssl','#009639',['nginx']],
+    ['typescript','TypeScript','full-stack · rag demo','#3178C6',['typescript']],
     ['sqlite','SQLite','embedded db','#003B57',['sqlite']],
     ['n8n','n8n','workflow automation','#EA4B71',['n8n']],
     ['bash','Bash','shell scripting','#4EAA25',['gnubash']],
     ['windows','Windows','server · client','#0078D6',['windows']],
     ['telegram','Telegram Bot','alerting','#26A5E4',['telegram']],
     ['excel','Microsoft Excel','data · import','#217346',['microsoftexcel']],
-    ['ga','Google Analytics','web analytics','#E37400',['googleanalytics']]
+    ['ga','Google Analytics','web analytics','#E37400',['googleanalytics']],
+    ['appsscript','Google Apps Script','sheets · forms automation','#4285F4',['googleappsscript','google']]
   ];
   var techMap={}; tech.forEach(function(t){ techMap[t[0]]=t; });
   function si(key){ var t=techMap[key]; return '<span class="si" data-si="'+key+'" aria-hidden="true">'+(t?t[1].slice(0,2).toUpperCase():'')+'</span>'; }
@@ -683,23 +743,55 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
 
   /* projects (apps built) */
   var projects = [
+    {g:'ai', cat:'Data & ML · open source', icon:'trending-up', viz:'bars', live:'/predictions/', url:'https://github.com/andriarezki/football-predictor',
+     en:['Football Match Predictor','Predicts Premier League and Liga 1 Indonesia results (home win, draw, away win) with SQL, Python and machine learning, and checks the predictions honestly on matches the models never saw. Live page updated daily.',['Six seasons of data, analysed with SQL (window functions, CTEs)','Elo, logistic regression, Poisson and gradient boosting models','Walk-forward backtest on 760 unseen matches, no data leakage','Result: close to the market (log loss 0.960 vs 0.940) but not better, and it says so','Dashboard, 7 automated tests and CI']],
+     id:['Prediksi Hasil Pertandingan Bola','Memprediksi hasil Premier League dan Liga 1 Indonesia (menang, seri, kalah) dengan SQL, Python, dan machine learning, lalu menguji prediksinya secara jujur pada laga yang belum pernah dilihat model. Halaman live diperbarui tiap hari.',['Data enam musim, dianalisis dengan SQL (window function, CTE)','Model Elo, regresi logistik, Poisson, dan gradient boosting','Backtest walk-forward pada 760 laga tanpa kebocoran data','Hasil: mendekati pasar (log loss 0,960 vs 0,940) tapi belum mengalahkan, dan ditulis apa adanya','Dashboard, 7 tes otomatis, dan CI']],
+     stack:['python'], tags:['SQL','Machine Learning']},
+    {g:'ai', cat:'AI · open source', icon:'search-check', viz:'rag', url:'https://github.com/andriarezki/rag-demo',
+     en:['Ask Your Documents (RAG demo)','Ask a question about a folder of documents and get an answer with numbered sources, or a plain "not in the documents" when the answer is not there. A compact retrieval-augmented generation (RAG) project, open source on GitHub.',['Hybrid search: meaning (embeddings, cosine) plus exact words (BM25), fused by rank','Two layers against made-up answers: score threshold and a strict prompt','An LLM for answers, plus an offline mode with no API key','Reads PDFs with page citations · 37 tests, eval script, Docker and CI']],
+     id:['Tanya Dokumen (demo RAG)','Tanya apa saja tentang sekumpulan dokumen dan dapat jawaban dengan sumber bernomor, atau jawaban jujur "tidak ada di dokumen" kalau memang tidak ada. Proyek retrieval-augmented generation (RAG) yang ringkas, open source di GitHub.',['Pencarian hybrid: makna (embedding, cosine) plus kata persis (BM25), digabung per peringkat','Dua lapis anti jawaban ngarang: ambang skor dan prompt yang ketat','LLM untuk jawaban, plus mode offline tanpa API key','Membaca PDF dengan kutipan halaman · 37 tes, skrip evaluasi, Docker dan CI']],
+     stack:['typescript','node','sqlite','docker'], tags:['RAG','LLM']},
+    {g:'ai', cat:'Data engineering · open source', icon:'database', viz:'flow', live:'/dwh/', url:'https://github.com/andriarezki/football-dwh',
+     en:['Football DWH: ETL pipeline','A small data warehouse built from Premier League results: Python and SQL (DuckDB) turn raw CSV files into a star schema, with 10 automated data-quality checks that stop the pipeline when data looks wrong.',['Star schema (dimensions + fact), window-function league tables','Daily schedule with Airflow, tests and CI','S3 publisher tested with a mocked S3 only, not on real AWS yet']],
+     id:['Football DWH: pipeline ETL','Data warehouse kecil dari hasil Premier League: Python dan SQL (DuckDB) mengubah file CSV mentah menjadi star schema, dengan 10 pengecekan kualitas data otomatis yang menghentikan pipeline kalau data janggal.',['Star schema (dimensi + fakta), klasemen dengan window function','Dijadwalkan harian dengan Airflow, ada tes dan CI','Publisher S3 baru diuji dengan S3 tiruan, belum di AWS asli']],
+     stack:['python','docker'], tags:['ETL','Data Warehouse']},
+    {g:'ai', cat:'Data · open source', icon:'flame', viz:'map', url:'https://github.com/andriarezki/hotspot-watch',
+     en:['Hotspot Watch: Riau','A self-updating dashboard of satellite hotspots (heat detections, not confirmed fires) for Riau, with a comparison across Sumatra provinces, built from open NASA data.',['Pulls NASA FIRMS VIIRS data every few hours, no API key','Assigns each point to a province with a point-in-polygon test','SQLite history builds up over time, de-duplicated','One self-contained HTML page: map, 7-day trend, province comparison','Clear disclaimer: a hotspot is not a confirmed fire; tests included']],
+     id:['Hotspot Watch: Riau','Dasbor titik panas satelit (deteksi panas, belum tentu kebakaran) untuk Riau, dengan perbandingan antar provinsi Sumatra, dari data terbuka NASA.',['Mengambil data NASA FIRMS VIIRS tiap beberapa jam, tanpa API key','Setiap titik dipetakan ke provinsi lewat uji titik-dalam-poligon','Riwayat SQLite bertambah dari waktu ke waktu, tanpa duplikat','Satu halaman HTML mandiri: peta, tren 7 hari, perbandingan provinsi','Catatan jelas: titik panas belum tentu kebakaran; ada tes otomatis']],
+     stack:['python'], tags:['Open data','SQLite']},
+    {g:'ai', cat:'DevOps · open source', icon:'gauge', viz:'flow', url:'https://github.com/andriarezki/vps-observability',
+     en:['VPS Observability + Ansible','A small monitoring stack for a single VPS (Prometheus, Grafana, node-exporter) and an Ansible playbook that can rebuild the server from scratch.',['Dashboard: CPU, memory, disk, network, load, swap, disk I/O','Memory-capped containers, everything bound to localhost behind authentication','Ansible roles: SSH keys only, firewall, fail2ban, Docker, Nginx, the stack','Honest README: what was tested (syntax and a partial dry run) and what was not']],
+     id:['Observability VPS + Ansible','Stack pemantauan kecil untuk satu VPS (Prometheus, Grafana, node-exporter) dan playbook Ansible yang bisa membangun ulang server dari nol.',['Dasbor: CPU, memori, disk, jaringan, load, swap, disk I/O','Container dibatasi memori, semua hanya di localhost di balik autentikasi','Role Ansible: kunci SSH saja, firewall, fail2ban, Docker, Nginx, stack','README jujur: yang sudah diuji (syntax dan dry-run parsial) dan yang belum']],
+     stack:['docker','nginx'], tags:['Prometheus','Grafana','Ansible']},
+    {g:'ops', cat:'web app · live demo', icon:'trending-up', viz:'bars', url:'/demo/pos/',
+     en:['Warkop POS','A simple register for cafés and small shops. Tap items, pay cash or QRIS, then see today\'s revenue and best sellers. Live demo with made-up data (login demo / demo123).',['Customer credit (kasbon) with WhatsApp reminders','Receipts sent over WhatsApp or printed','Stock alerts, daily cash closing, 7-day report, CSV export','Installs on the phone and works offline']],
+     id:['Warkop POS','Kasir sederhana untuk warkop dan UMKM. Ketuk menu, bayar tunai atau QRIS, lalu lihat omzet dan menu terlaris hari ini. Demo langsung dengan data fiktif (login demo / demo123).',['Kasbon pelanggan dengan pengingat WhatsApp','Struk dikirim lewat WhatsApp atau dicetak','Peringatan stok, tutup kasir harian, laporan 7 hari, ekspor CSV','Bisa dipasang di HP dan jalan tanpa internet']],
+     stack:['javascript','html5','css3'], tags:['Web app','Demo']},
+    {g:'ops', cat:'web app · live demo', icon:'calendar-check', viz:'cal', url:'/demo/fleet/',
+     en:['Fleet Ops','Trip scheduling for a vehicle fleet and its drivers. Admins plan trips, busy vehicles and drivers cannot be double booked, and the dashboard updates as trips start and finish. Live demo with made-up data (login demo / demo123).',['Pre-trip vehicle check (P2H) required before every trip','Fuel log with cost per km and km per litre','Service reminders based on the odometer','Printable trip sheets and WhatsApp to the driver, works offline']],
+     id:['Fleet Ops','Penjadwalan perjalanan untuk armada dan driver. Admin menyusun jadwal, kendaraan dan driver yang sedang sibuk tidak bisa dipesan ganda, dan dasbor ikut berubah saat perjalanan mulai dan selesai. Demo langsung dengan data fiktif (login demo / demo123).',['Cek kendaraan (P2H) wajib sebelum setiap perjalanan','Catatan BBM dengan biaya per km dan km per liter','Pengingat servis berdasarkan odometer','Surat jalan siap cetak dan WhatsApp ke driver, jalan tanpa internet']],
+     stack:['javascript','html5','css3'], tags:['Web app','Demo']},
     {g:'ops', cat:'IT monitoring', icon:'activity', viz:'wall',
      en:['Network Monitor','Real-time monitoring for LAN devices and web services: routers, switches, servers, CCTV, printers and internal apps, with alerts the moment something goes down.',['Ping, TCP port and HTTP/SSL checks','Status wall, uptime and incident history','Network discovery and NOC wall-screen mode','Python agent with REST API and Telegram alerts']],
      id:['Network Monitor','Monitoring real-time perangkat LAN dan layanan web: router, switch, server, CCTV, printer, dan aplikasi internal, dengan notifikasi saat ada yang mati.',['Cek ping, port TCP, dan HTTP/SSL','Status wall, uptime, dan riwayat insiden','Network discovery dan mode layar NOC','Agent Python dengan REST API dan notifikasi Telegram']],
      stack:['python','javascript','html5','css3','telegram']},
+    {g:'ops', cat:'IT monitoring', icon:'server', viz:'wall',
+     en:['Server Monitor','One web app to watch a server room and control the server from a phone. Zero npm dependencies, runs on plain Node.js, installs as a Windows service and works on networks with no internet.',['Server room dashboard: temperature, humidity, UPS, CPU, RAM, disk and 24-hour charts (optional ESP32 + DHT22 sensor)','Network and web checks (ping, TCP port, HTTP), with a small agent for sites the server cannot reach','Control from the phone: power, services, scheduled tasks and scripts, always behind a password confirmation and an action log','Automatic tickets and alerts, Telegram bot, one-step update from a zip file that never touches your data','Indonesian and English, light and dark theme, installable as a PWA']],
+     id:['Server Monitor','Satu web app untuk memantau ruang server dan mengontrol server dari HP. Tanpa dependensi npm, jalan di Node.js biasa, terpasang sebagai layanan Windows dan tetap bekerja di jaringan tanpa internet.',['Dasbor ruang server: suhu, kelembapan, UPS, CPU, RAM, disk, dan grafik 24 jam (sensor ESP32 + DHT22 opsional)','Cek jaringan dan web (ping, port TCP, HTTP), plus agen kecil untuk situs yang tidak terjangkau server','Kontrol dari HP: daya, layanan, tugas terjadwal, dan skrip, selalu dengan konfirmasi sandi dan catatan aksi','Tiket dan alert otomatis, bot Telegram, update satu langkah dari file zip tanpa menyentuh data','Bahasa Indonesia dan Inggris, tema terang dan gelap, bisa dipasang sebagai PWA']],
+     stack:['node','javascript','windows','telegram'], tags:['Zero dependencies','PWA']},
     {g:'ops', cat:'uptime & SLA reports', icon:'gauge', viz:'wall',
      en:['Uptime Monitoring & Downtime Reports','Uptime monitoring for public websites and internal office apps, with a public status page and downloadable downtime reports for management.',['HTTP, TCP port, ping and SSL-expiry checks every minute','Public status page reachable through strict office firewalls','Downtime report: start/end time, duration and plain-language cause','Excel and PDF export, manual incident notes, daily uptime %','Offline installer for Windows Server with auto-start and watchdog']],
      id:['Monitoring Uptime & Laporan Downtime','Monitoring uptime untuk website publik dan aplikasi internal kantor, dengan halaman status publik dan laporan downtime yang bisa diunduh untuk manajemen.',['Cek HTTP, port TCP, ping, dan masa berlaku SSL tiap menit','Halaman status yang tetap bisa dibuka dari jaringan kantor yang ketat','Laporan downtime: jam mulai/selesai, durasi, dan penyebab dalam bahasa mudah','Ekspor Excel dan PDF, catatan insiden manual, uptime harian','Installer offline untuk Windows Server dengan auto-start dan watchdog']],
      stack:['node','javascript','sqlite','docker','nginx','windows','excel','telegram'], tags:['Uptime Kuma','status page']},
     {g:'ops', cat:'backup compliance', icon:'hard-drive', viz:'flow',
-     en:['PC Backup Monitor','Automated check of weekly Windows backups for dozens of PCs, replacing a manual monthly review of backup folders.',['Batch script lists backup sets on the storage server (no PowerShell needed)','n8n workflow classifies each PC: OK, late, failed or anomaly','Monthly Excel report generated automatically','Offline variant that builds an HTML/CSV summary on the server itself']],
-     id:['Monitor Backup PC','Pengecekan otomatis backup Windows mingguan untuk puluhan PC, menggantikan pengecekan folder backup manual setiap bulan.',['Script batch membaca daftar backup di server storage (tanpa PowerShell)','Workflow n8n mengklasifikasi tiap PC: OK, telat, gagal, atau anomali','Laporan Excel bulanan dibuat otomatis','Versi offline yang membuat ringkasan HTML/CSV langsung di server']],
-     stack:['n8n','javascript','windows','excel']},
-    {g:'ops', cat:'operations · live', icon:'car', viz:'phone',
-     en:['GA Driver Ops','Daily driver operations for General Affairs. Admins plan trips on the web, drivers run them from an Android app, and every update appears live on the dashboard.',['Trip scheduling and vehicle assignment','Driver check-in and daily vehicle inspection (P2H)','Live activity feed synced from the driver app','Excel import and role-based access']],
-     id:['GA Driver Ops','Operasional driver harian untuk GA. Admin menyusun jadwal di web, driver menjalankannya dari aplikasi Android, dan setiap update langsung tampil di dashboard.',['Penjadwalan perjalanan dan penugasan kendaraan','Check-in driver dan P2H kendaraan harian','Feed aktivitas live dari aplikasi driver','Import Excel dan akses berbasis peran']],
-     stack:['javascript','html5','css3','excel'], tags:['Android app','REST API']},
-    {g:'ops', cat:'facility', icon:'calendar-check', viz:'cal',
+     en:['PC Backup Monitor','Automated verification of weekly Windows backups for about 70 user PCs on a storage server. One click and about 15 seconds replaces a manual folder-by-folder check that took roughly 1\u20132 hours (estimate). One dashboard shows which backups are healthy and which need action.',['Scheduled scan reads Windows Backup, System Image and File History sets on the server (batch script, no PowerShell needed)','Classifies every PC: updated, late (>7 days), critical (>14 days), failed or empty backup, never backed up, folder missing, old duplicate PC','Checks restore points, full-backup age and zero-byte files, and matches folders against the staff list','Server capacity per drive with free-space alerts and trend, so storage problems show up before backups fail','Interactive HTML dashboard with plain-language advice per PC, plus a monthly report; works fully offline']],
+     id:['Monitor Backup PC','Verifikasi otomatis backup Windows mingguan untuk sekitar 70 PC user di server storage. Satu klik dan sekitar 15 detik menggantikan pengecekan folder satu per satu yang memakan sekitar 1\u20132 jam (perkiraan). Satu dashboard menunjukkan backup mana yang sehat dan mana yang perlu ditindak.',['Scan terjadwal membaca backup Windows Backup, System Image, dan File History di server (script batch, tanpa PowerShell)','Mengklasifikasi tiap PC: updated, terlambat (>7 hari), kritis (>14 hari), gagal atau kosong, belum pernah backup, folder hilang, PC lama duplikat','Mengecek titik restore, umur full backup, dan file 0 byte, serta mencocokkan folder dengan daftar staf','Kapasitas server per drive dengan peringatan ruang kosong dan tren, supaya masalah storage terlihat sebelum backup gagal','Dashboard HTML interaktif dengan saran per PC dalam bahasa mudah, plus laporan bulanan; berjalan sepenuhnya offline']],
+     stack:['javascript','html5','windows','excel']},
+    {g:'ops', cat:'forms automation', icon:'clipboard-list', viz:'flow',
+     en:['Sheet-to-Form Test Generator','Turns a question bank in Google Sheets into a ready-to-share Google Form: timed sections, per-section scoring and mixed question types. Built with Google Apps Script, AI-assisted.',['Reads questions from a Sheet and builds the Form automatically','Multi-section tests with time limits and point weights','Multiple-choice and essay parts in the same form','Execution log with edit and live-form links']],
+     id:['Generator Form Tes dari Sheet','Mengubah bank soal di Google Sheets menjadi Google Form siap bagikan: bagian bertimer, bobot nilai per bagian, dan jenis soal campuran. Dibuat dengan Google Apps Script, dibantu AI.',['Membaca soal dari Sheet dan membuat Form otomatis','Tes multi-bagian dengan batas waktu dan bobot nilai','Pilihan ganda dan esai dalam satu form','Log eksekusi dengan link edit dan link form']],
+     stack:['appsscript','javascript','excel']},
+    {g:'ops', cat:'facility', icon:'calendar-check', viz:'cal', hidden:true,
      en:['Meeting Room Booking','Booking system for meeting rooms so teams can check availability and reserve a room without double bookings.',['Room availability calendar','Booking requests with conflict checks','Room usage overview for GA']],
      id:['Booking Ruang Meeting','Sistem booking ruang meeting agar tim bisa melihat ketersediaan dan memesan ruangan tanpa bentrok.',['Kalender ketersediaan ruangan','Permintaan booking dengan cek bentrok','Ringkasan pemakaian ruangan untuk GA']],
      stack:['javascript','html5','css3']},
@@ -724,10 +816,13 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
      id:['Portal Laporan Ledger','Portal pelaporan perusahaan: staf mengirim laporan, manajer meninjau dan menyetujuinya.',['Peran admin, manajer, dan staf','Timeline persetujuan dan komentar','Dashboard dan analitik per departemen','Ekspor CSV']],
      stack:['chartjs','javascript','html5','css3']}
   ];
+  projects = projects.filter(function(p){ return !p.hidden; }); /* hidden: kept in source, not shown */
   function projHTML(pr){
     function lang(l){ var d=pr[l]; return '<div data-l="'+l+'"><h3>'+d[0]+'</h3><p style="margin-top:8px">'+d[1]+'</p><ul class="feat" style="margin-top:10px">'+d[2].map(function(f){return '<li>'+f+'</li>';}).join('')+'</ul></div>'; }
     var uses = pr.stack.map(function(s){ return '<span class="use">'+si(s)+techMap[s][1]+'</span>'; }).join('') +
-      (pr.tags||[]).map(function(t){ return '<span class="use"><i class="ico" data-lucide="sparkles"></i>'+t+'</span>'; }).join('');
+      (pr.tags||[]).map(function(t){ return '<span class="use"><i class="ico" data-lucide="sparkles"></i>'+t+'</span>'; }).join('') +
+      (pr.live?'<a class="use" href="'+pr.live+'" target="_blank" rel="noopener"><i class="ico" data-lucide="activity"></i>live demo</a>':'') +
+      (pr.url?'<a class="use" href="'+pr.url+'" target="_blank" rel="noopener"><i class="ico" data-lucide="external-link"></i>source code</a>':'');
     return '<article class="proj" data-g="'+pr.g+'"><div class="shot"><canvas data-viz="'+pr.viz+'" width="480" height="270" aria-hidden="true"></canvas><span class="badge">'+pr.cat+'</span></div>'+
       '<div class="body"><span class="cat"><i class="ico" data-lucide="'+pr.icon+'"></i>'+pr.cat+'</span>'+lang('en')+lang('id')+'<div class="uses">'+uses+'</div></div></article>';
   }
@@ -780,6 +875,10 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       } else if(v==='flow'){
         var steps=['Draft','Submitted','Review','Approved']; steps.forEach(function(sn,i){ var bx=24+i*112; x.fillStyle=i===3?A:BG; rr(x,bx,104,96,52,8); x.fill(); x.strokeStyle=i===3?A:L; x.stroke(); x.fillStyle=i===3?BG:M; x.fillText(sn,bx+12,134); if(i<3){ x.strokeStyle=B; x.beginPath(); x.moveTo(bx+98,130); x.lineTo(bx+110,130); x.stroke(); } });
         x.fillStyle=M; x.fillText('CAPEX',24,206); x.fillText('OPEX',24,230); x.fillStyle=A; x.fillRect(80,198,260,10); x.fillStyle=B; x.fillRect(80,222,190,10);
+      } else if(v==='rag'){
+        var rs=['Question','Search','Passages','Answer [1]']; rs.forEach(function(sn,i){ var bx=24+i*112; x.fillStyle=i===3?A:BG; rr(x,bx,70,96,52,8); x.fill(); x.strokeStyle=i===3?A:L; x.stroke(); x.fillStyle=i===3?BG:M; x.fillText(sn,bx+10,100); if(i<3){ x.strokeStyle=B; x.beginPath(); x.moveTo(bx+96,96); x.lineTo(bx+112,96); x.stroke(); } });
+        x.fillStyle=M; x.fillText('top matches by cosine score',24,160);
+        [[.82,'laptop hilang'],[.61,'laptop baru'],[.29,'cuti tahunan']].forEach(function(m,i){ var by=176+i*26; x.fillStyle=L; x.fillRect(24,by,300,10); x.fillStyle=i===0?A:B; x.fillRect(24,by,300*m[0],10); x.fillStyle=M; x.fillText(m[1],336,by+9); });
       } else {
         x.fillStyle=L; x.fillRect(24,30,w-48,18); x.fillStyle=M; x.fillText('reports · last 6 months',30,43);
         for(var bi=0;bi<6;bi++){ var bh=50+r()*110; x.fillStyle=bi===5?A:'rgba(72,214,170,.35)'; x.fillRect(40+bi*70,h-30-bh,44,bh); }
@@ -860,7 +959,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
   function print(html){ out.insertAdjacentHTML('beforeend', html+'\n'); out.scrollTop=out.scrollHeight; }
   var cmds={
     help:function(){ return '<span class="m">available commands:</span>\n  whoami      who is Andria\n  projects    apps built\n  stack       tech stack\n  stats       measured impact\n  skills      core skill set\n  experience  career log\n  education   degrees\n  contact     how to reach me\n  clear       clear screen'; },
-    whoami:function(){ return 'Andria Rezki, M.Kom\nIT Systems & Database professional · 7+ yrs in agribusiness R&D\nservers · network · databases · web apps · IT support'; },
+    whoami:function(){ return 'Andria Rezki, M.Kom\nIT Systems & Database professional · 7+ yrs in agribusiness R&D\nservers · network · databases · web apps · AI search (RAG)'; },
     stats:function(){ return '<span class="p">+30%</span> data retrieval speed\n<span class="p">-25%</span> system downtime\n<span class="p">-20%</span> server-related issues\n<span class="m">uptime: '+up.textContent+'</span>'; },
     skills:function(){ return skills.map(function(s){ return (s[0]+'                              ').slice(0,30)+'<span class="p">'+'█'.repeat(s[3])+'</span><span class="m">'+'░'.repeat(5-s[3])+'</span>'; }).join('\n'); },
     experience:function(){ return '<span class="p">2019–now</span>  Assistant Researcher, IT Systems & Database · Agribusiness R&D\n<span class="m">2014–2015</span>  Sales Officer · Bank Mandiri\n<span class="m">2013–2014</span>  IT Staff · PT Bahruny\n<span class="m">2007–2009</span>  Customer Service · Telkomsel'; },
